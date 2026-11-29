@@ -1,6 +1,6 @@
 # generic-agent-skills
 
-A collection of reusable skills for AI coding assistants (Claude Code, GitHub Copilot).
+A collection of reusable skills for AI coding assistants (Claude Code, GitHub Copilot, Codex CLI).
 
 Skills are modular capabilities that extend AI coding assistants with specialized knowledge and workflows. This repository provides a curated set of skills that can be installed into your user-level configuration.
 
@@ -9,7 +9,7 @@ Skills are modular capabilities that extend AI coding assistants with specialize
 Use the [Install-Skill.ps1](Install-Skill.ps1) script to copy skills from this repository into your AI coding assistant's configuration:
 
 ```powershell
-# Install to both Claude Code and GitHub Copilot (default)
+# Install to Claude Code, GitHub Copilot, and Codex CLI (default)
 ./Install-Skill.ps1
 
 # Install to Claude Code only
@@ -17,6 +17,12 @@ Use the [Install-Skill.ps1](Install-Skill.ps1) script to copy skills from this r
 
 # Install to GitHub Copilot only
 ./Install-Skill.ps1 -Target GitHubCopilot
+
+# Install to Codex CLI only
+./Install-Skill.ps1 -Target Codex
+
+# Install to several targets
+./Install-Skill.ps1 -Target ClaudeCode, Codex
 
 # Force overwrite existing skills
 ./Install-Skill.ps1 -Force
@@ -36,17 +42,20 @@ The script installs skills to the following user-level directories:
 
 - **Claude Code**: `~/.claude/skills`
 - **GitHub Copilot**: `~/.copilot/skills` and `~/.agents/skills`
+- **Codex CLI**: `~/.agents/skills` (shared with GitHub Copilot; copied once)
+
+On macOS/Linux without PowerShell, [install-skill.sh](install-skill.sh) offers the same options (`--target ClaudeCode,Codex`, `--force`, `--dry-run`).
 
 ## Available Skills
 
-Skills are located in [.agents/skills/](.agents/skills/). Each skill is a directory containing a `SKILL.md` file with the skill definition.
+Skills are located in [.claude/skills/](.claude/skills/). Each skill is a directory containing a `SKILL.md` file with the skill definition.
 
 ## Skill Structure
 
 Each skill follows this structure:
 
 ```text
-.agents/skills/
+.claude/skills/
 └── skill-name/
     ├── SKILL.md          # Skill definition and instructions
     └── [other files]     # Optional: examples, templates, etc.
@@ -56,7 +65,7 @@ Each skill follows this structure:
 
 To add a new skill to this repository:
 
-1. Create a directory under `.agents/skills/` with your skill name
+1. Create a directory under `.claude/skills/` with your skill name
 2. Add a `SKILL.md` file with skill metadata and instructions
 3. Test the skill locally before committing
 4. Use `./Install-Skill.ps1` to install it to your user configuration

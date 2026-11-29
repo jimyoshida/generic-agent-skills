@@ -2,35 +2,39 @@
 #
 # Installs this repository's skills into user-level AI coding assistant scopes.
 #
-# Copies every skill directory found under <repo>/.agents/skills into the
-# user-level skills directories for Claude Code and/or GitHub Copilot.
+# Copies every skill directory found under <repo>/.claude/skills into the
+# user-level skills directories for Claude Code, GitHub Copilot, and/or Codex CLI.
 # Each skill is a folder that contains a SKILL.md file.
 #
 # Target locations:
 #   - Claude Code:    ~/.claude/skills
 #   - GitHub Copilot: ~/.copilot/skills and ~/.agents/skills
+#   - Codex CLI:      ~/.agents/skills
+# A destination shared by several targets is copied to only once.
 #
 # Usage:
-#   ./install-skill.sh [-t|--target ClaudeCode|GitHubCopilot|Both] [-f|--force] [-n|--dry-run] [-h|--help]
+#   ./install-skill.sh [-t|--target ClaudeCode|GitHubCopilot|Codex|All] [-f|--force] [-n|--dry-run] [-h|--help]
 #
 # Examples:
 #   ./install-skill.sh
 #   ./install-skill.sh --target ClaudeCode --force
 #   ./install-skill.sh --target GitHubCopilot
+#   ./install-skill.sh --target ClaudeCode,Codex
 
 set -euo pipefail
 
-TARGET='Both'
+TARGET='All'
 FORCE=0
 DRY_RUN=0
 
 usage() {
     cat <<'EOF'
-Usage: install-skill.sh [-t|--target ClaudeCode|GitHubCopilot|Both] [-f|--force] [-n|--dry-run] [-h|--help]
+Usage: install-skill.sh [-t|--target ClaudeCode|GitHubCopilot|Codex|All] [-f|--force] [-n|--dry-run] [-h|--help]
 
 Options:
   -t, --target <name>   Which AI coding assistant(s) to install skills for.
-                         Valid values: ClaudeCode, GitHubCopilot, Both (default).
+                         Valid values: ClaudeCode, GitHubCopilot, Codex, All (default).
+                         Comma-separate to pick several, e.g. ClaudeCode,Codex.
   -f, --force            Overwrite skills that already exist in the destination.
   -n, --dry-run          Show what would be copied without making any changes.
   -h, --help             Show this help message.
@@ -63,13 +67,20 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-case "$TARGET" in
-    ClaudeCode|GitHubCopilot|Both) ;;
-    *)
-        echo "Invalid -t/--target value: $TARGET (expected ClaudeCode, GitHubCopilot, or Both)" >&2
-        exit 1
-        ;;
-esac
+want_claude=0; want_copilot=0; want_codex=0
+IFS=',' read -r -a target_list <<< "$TARGET"
+for t in "${target_list[@]}"; do
+    case "$t" in
+        ClaudeCode)    want_claude=1 ;;
+        GitHubCopilot) want_copilot=1 ;;
+        Codex)         want_codex=1 ;;
+        All)           want_claude=1; want_copilot=1; want_codex=1 ;;
+        *)
+            echo "Invalid -t/--target value: $t (expected ClaudeCode, GitHubCopilot, Codex, or All)" >&2
+            exit 1
+            ;;
+    esac
+done
 
 # Colors (disabled if not a terminal)
 if [[ -t 1 ]]; then
@@ -82,27 +93,39 @@ else
     C_MAGENTA=''; C_CYAN=''; C_YELLOW=''; C_GREEN=''; C_RESET=''
 fi
 
-# Source: .agents/skills relative to this script
+# Source: .claude/skills relative to this script
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SOURCE_DIR="$SCRIPT_DIR/.agents/skills"
+SOURCE_DIR="$SCRIPT_DIR/.claude/skills"
 
 if [[ ! -d "$SOURCE_DIR" ]]; then
     echo "Source skills directory not found: $SOURCE_DIR" >&2
     exit 1
 fi
 
-# Destination directories based on target
+# Destination directories based on target.
+# add_dest merges targets that share a path (~/.agents/skills) so it is copied once.
 dest_names=()
 dest_paths=()
-if [[ "$TARGET" == 'ClaudeCode' || "$TARGET" == 'Both' ]]; then
-    dest_names+=('Claude Code')
-    dest_paths+=("$HOME/.claude/skills")
+add_dest() {
+    local name="$1" path="$2" i
+    for i in "${!dest_paths[@]}"; do
+        if [[ "${dest_paths[$i]}" == "$path" ]]; then
+            dest_names[$i]="${dest_names[$i]} + $name"
+            return
+        fi
+    done
+    dest_names+=("$name")
+    dest_paths+=("$path")
+}
+if [[ $want_claude -eq 1 ]]; then
+    add_dest 'Claude Code' "$HOME/.claude/skills"
 fi
-if [[ "$TARGET" == 'GitHubCopilot' || "$TARGET" == 'Both' ]]; then
-    dest_names+=('GitHub Copilot (primary)')
-    dest_paths+=("$HOME/.copilot/skills")
-    dest_names+=('GitHub Copilot (shared)')
-    dest_paths+=("$HOME/.agents/skills")
+if [[ $want_copilot -eq 1 ]]; then
+    add_dest 'GitHub Copilot (primary)' "$HOME/.copilot/skills"
+    add_dest 'GitHub Copilot (shared)' "$HOME/.agents/skills"
+fi
+if [[ $want_codex -eq 1 ]]; then
+    add_dest 'Codex CLI' "$HOME/.agents/skills"
 fi
 
 # A skill is any immediate subdirectory of the source that contains a SKILL.md.

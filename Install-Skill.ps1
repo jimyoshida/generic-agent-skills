@@ -6,17 +6,20 @@
     Installs this repository's skills into user-level AI coding assistant scopes.
 
 .DESCRIPTION
-    Copies every skill directory found under <repo>/.agents/skills into the
-    user-level skills directories for Claude Code and/or GitHub Copilot.
+    Copies every skill directory found under <repo>/.claude/skills into the
+    user-level skills directories for Claude Code, GitHub Copilot, and/or Codex CLI.
     Each skill is a folder that contains a SKILL.md file.
 
     Target locations:
     - Claude Code: ~/.claude/skills
     - GitHub Copilot: ~/.copilot/skills and ~/.agents/skills
+    - Codex CLI: ~/.agents/skills
+    A destination shared by several targets is copied to only once.
 
 .PARAMETER Target
     Which AI coding assistant(s) to install skills for.
-    Valid values: 'ClaudeCode', 'GitHubCopilot', 'Both' (default).
+    Valid values: 'ClaudeCode', 'GitHubCopilot', 'Codex', 'All' (default).
+    One or more values may be given, e.g. -Target ClaudeCode, Codex.
 
 .PARAMETER Force
     Overwrite skills that already exist in the destination without prompting.
@@ -32,12 +35,15 @@
 
 .EXAMPLE
     ./Install-Skill.ps1 -Target GitHubCopilot
+
+.EXAMPLE
+    ./Install-Skill.ps1 -Target Codex
 #>
 
 [CmdletBinding(SupportsShouldProcess)]
 param(
-    [ValidateSet('ClaudeCode', 'GitHubCopilot', 'Both')]
-    [string]$Target = 'Both',
+    [ValidateSet('ClaudeCode', 'GitHubCopilot', 'Codex', 'All')]
+    [string[]]$Target = 'All',
 
     [switch]$Force
 )
@@ -45,27 +51,27 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-# Source: .agents/skills relative to this script
-$SourceDir = Join-Path $PSScriptRoot '.agents/skills'
+# Source: .claude/skills relative to this script
+$SourceDir = Join-Path $PSScriptRoot '.claude/skills'
 
 # Destination directories based on target
+$all = $Target -contains 'All'
 $DestDirs = @()
-if ($Target -in 'ClaudeCode', 'Both') {
-    $DestDirs += @{
-        Name = 'Claude Code'
-        Path = Join-Path $HOME '.claude/skills'
-    }
+if ($all -or $Target -contains 'ClaudeCode') {
+    $DestDirs += @{ Name = 'Claude Code'; Path = Join-Path $HOME '.claude/skills' }
 }
-if ($Target -in 'GitHubCopilot', 'Both') {
-    $DestDirs += @{
-        Name = 'GitHub Copilot (primary)'
-        Path = Join-Path $HOME '.copilot/skills'
-    }
-    $DestDirs += @{
-        Name = 'GitHub Copilot (shared)'
-        Path = Join-Path $HOME '.agents/skills'
-    }
+if ($all -or $Target -contains 'GitHubCopilot') {
+    $DestDirs += @{ Name = 'GitHub Copilot (primary)'; Path = Join-Path $HOME '.copilot/skills' }
+    $DestDirs += @{ Name = 'GitHub Copilot (shared)'; Path = Join-Path $HOME '.agents/skills' }
 }
+if ($all -or $Target -contains 'Codex') {
+    $DestDirs += @{ Name = 'Codex CLI'; Path = Join-Path $HOME '.agents/skills' }
+}
+
+# Merge targets that share a destination (~/.agents/skills) so it is copied once.
+$DestDirs = @($DestDirs | Group-Object { $_.Path } | ForEach-Object {
+    @{ Name = ($_.Group.Name -join ' + '); Path = $_.Name }
+})
 
 if (-not (Test-Path -LiteralPath $SourceDir)) {
     throw "Source skills directory not found: $SourceDir"
