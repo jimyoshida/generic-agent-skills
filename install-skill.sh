@@ -13,29 +13,31 @@
 # A destination shared by several targets is copied to only once.
 #
 # Usage:
-#   ./install-skill.sh [-t|--target ClaudeCode|GitHubCopilot|Codex|All] [-f|--force] [-n|--dry-run] [-h|--help]
+#   ./install-skill.sh [-t|--target ClaudeCode|GitHubCopilot|Codex|All] [-s|--skip-existing] [-n|--dry-run] [-h|--help]
 #
 # Examples:
 #   ./install-skill.sh
-#   ./install-skill.sh --target ClaudeCode --force
+#   ./install-skill.sh --target ClaudeCode --skip-existing
 #   ./install-skill.sh --target GitHubCopilot
 #   ./install-skill.sh --target ClaudeCode,Codex
 
 set -euo pipefail
 
 TARGET='All'
-FORCE=0
+SKIP_EXISTING=0
 DRY_RUN=0
 
 usage() {
     cat <<'EOF'
-Usage: install-skill.sh [-t|--target ClaudeCode|GitHubCopilot|Codex|All] [-f|--force] [-n|--dry-run] [-h|--help]
+Usage: install-skill.sh [-t|--target ClaudeCode|GitHubCopilot|Codex|All] [-s|--skip-existing] [-n|--dry-run] [-h|--help]
 
 Options:
   -t, --target <name>   Which AI coding assistant(s) to install skills for.
                          Valid values: ClaudeCode, GitHubCopilot, Codex, All (default).
                          Comma-separate to pick several, e.g. ClaudeCode,Codex.
-  -f, --force            Overwrite skills that already exist in the destination.
+  -s, --skip-existing    Skip skills that already exist in the destination
+                         (default: overwrite them).
+  -f, --force            Deprecated no-op; overwriting is now the default.
   -n, --dry-run          Show what would be copied without making any changes.
   -h, --help             Show this help message.
 EOF
@@ -47,8 +49,12 @@ while [[ $# -gt 0 ]]; do
             TARGET="${2:-}"
             shift 2
             ;;
+        -s|--skip-existing)
+            SKIP_EXISTING=1
+            shift
+            ;;
         -f|--force)
-            FORCE=1
+            # Deprecated no-op: overwriting is now the default.
             shift
             ;;
         -n|--dry-run|--WhatIf)
@@ -168,8 +174,8 @@ for i in "${!dest_paths[@]}"; do
         src_path="$SOURCE_DIR/$skill"
         target_path="$dest_dir/$skill"
 
-        if [[ -e "$target_path" && "$FORCE" -ne 1 ]]; then
-            echo "${C_YELLOW}  [skip] $skill (already exists; use --force to overwrite)${C_RESET}"
+        if [[ -e "$target_path" && "$SKIP_EXISTING" -eq 1 ]]; then
+            echo "${C_YELLOW}  [skip] $skill (already exists; omit --skip-existing to overwrite)${C_RESET}"
             skipped=$((skipped + 1))
             continue
         fi

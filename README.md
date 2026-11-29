@@ -24,8 +24,8 @@ Use the [Install-Skill.ps1](Install-Skill.ps1) script to copy skills from this r
 # Install to several targets
 ./Install-Skill.ps1 -Target ClaudeCode, Codex
 
-# Force overwrite existing skills
-./Install-Skill.ps1 -Force
+# Keep already-installed skills instead of overwriting them (default overwrites)
+./Install-Skill.ps1 -SkipExisting
 
 # Preview what would be installed
 ./Install-Skill.ps1 -WhatIf
@@ -44,7 +44,7 @@ The script installs skills to the following user-level directories:
 - **GitHub Copilot**: `~/.copilot/skills` and `~/.agents/skills`
 - **Codex CLI**: `~/.agents/skills` (shared with GitHub Copilot; copied once)
 
-On macOS/Linux without PowerShell, [install-skill.sh](install-skill.sh) offers the same options (`--target ClaudeCode,Codex`, `--force`, `--dry-run`).
+On macOS/Linux without PowerShell, [install-skill.sh](install-skill.sh) offers the same options (`--target ClaudeCode,Codex`, `--skip-existing`, `--dry-run`).
 
 ## Available Skills
 

@@ -21,8 +21,12 @@
     Valid values: 'ClaudeCode', 'GitHubCopilot', 'Codex', 'All' (default).
     One or more values may be given, e.g. -Target ClaudeCode, Codex.
 
+.PARAMETER SkipExisting
+    Skip skills that already exist in the destination instead of overwriting them.
+    By default, existing skills are overwritten.
+
 .PARAMETER Force
-    Overwrite skills that already exist in the destination without prompting.
+    Deprecated no-op kept for backward compatibility; overwriting is now the default.
 
 .PARAMETER WhatIf
     Show what would be copied without making any changes.
@@ -31,7 +35,7 @@
     ./Install-Skill.ps1
 
 .EXAMPLE
-    ./Install-Skill.ps1 -Target ClaudeCode -Force
+    ./Install-Skill.ps1 -Target ClaudeCode -SkipExisting
 
 .EXAMPLE
     ./Install-Skill.ps1 -Target GitHubCopilot
@@ -44,6 +48,8 @@
 param(
     [ValidateSet('ClaudeCode', 'GitHubCopilot', 'Codex', 'All')]
     [string[]]$Target = 'All',
+
+    [switch]$SkipExisting,
 
     [switch]$Force
 )
@@ -108,8 +114,8 @@ foreach ($destInfo in $DestDirs) {
     foreach ($skill in $skills) {
         $targetPath = Join-Path $destDir $skill.Name
 
-        if ((Test-Path -LiteralPath $targetPath) -and -not $Force) {
-            Write-Host "  [skip] $($skill.Name) (already exists; use -Force to overwrite)" -ForegroundColor Yellow
+        if ((Test-Path -LiteralPath $targetPath) -and $SkipExisting) {
+            Write-Host "  [skip] $($skill.Name) (already exists; omit -SkipExisting to overwrite)" -ForegroundColor Yellow
             $skipped++
             continue
         }

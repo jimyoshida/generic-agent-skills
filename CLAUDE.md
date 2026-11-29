@@ -22,18 +22,19 @@ of `.claude/skills/` that contains a `SKILL.md`. Targets:
 - Codex CLI → `~/.agents/skills` (same dir as Copilot's shared target; the
   installers de-duplicate it so it is copied once)
 
-`install-skill.sh` is the bash equivalent (`--target`, `--force`, `--dry-run`).
+`install-skill.sh` is the bash equivalent (`--target`, `--skip-existing`, `--dry-run`).
 
 ```powershell
 ./Install-Skill.ps1                       # install to all targets (default)
 ./Install-Skill.ps1 -Target ClaudeCode    # Claude Code only
 ./Install-Skill.ps1 -Target Codex         # Codex CLI only
-./Install-Skill.ps1 -Force                # overwrite existing (default is skip)
+./Install-Skill.ps1 -SkipExisting         # keep existing (default is overwrite)
 ./Install-Skill.ps1 -WhatIf               # dry run, no changes
 ```
 
-By default existing skills are **skipped**, not overwritten — use `-Force` to sync
-edits to already-installed copies.
+By default existing skills are **overwritten**, so re-running syncs edits to
+already-installed copies — use `-SkipExisting` (`--skip-existing`) to keep them.
+`-Force`/`--force` is still accepted as a no-op for backward compatibility.
 
 ## Authoring a skill
 
@@ -52,7 +53,7 @@ locations, so a hardcoded scope path breaks under Copilot/Codex targets.
 
 ## Testing a skill
 
-There is no build/lint/test framework. To test, install the skill (`-Force`) and
+There is no build/lint/test framework. To test, install the skill (re-run the installer) and
 invoke it in an assistant session, or run its helper script directly, e.g.:
 
 ```bash
