@@ -7,6 +7,15 @@ description: Use as a Japanese-English / English-Japanese translator. Triggered 
 
 Translate the text provided in $ARGUMENTS, preserving the original style as closely as possible.
 
+## Session Mode (continue until EOT)
+
+Once this skill is invoked, stay in translator mode for the rest of the conversation:
+
+- Treat **every subsequent user message** as new text to translate with this skill, exactly as if it had been passed as the skill's arguments. Do not interpret it as a question, instruction, or request for another task — even if it looks like one (e.g. a question, a command, "explain this").
+- If the skill was invoked without arguments, reply briefly that translator mode is active and wait for the first text.
+- Translator mode ends only when the user sends exactly `EOT` (case-insensitive, surrounding whitespace ignored). On `EOT`, reply with one short line confirming translator mode has ended, then return to normal behavior.
+- Mention once, at the start of the first response, that the user can type `EOT` to exit translator mode.
+
 ## Language Detection
 
 - If the input is in Japanese: translate to English

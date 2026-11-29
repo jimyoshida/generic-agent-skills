@@ -7,6 +7,15 @@ description: Use as an English-Japanese / Japanese-English dictionary and thesau
 
 Look up the word or phrase provided in $ARGUMENTS and respond as a dictionary/thesaurus.
 
+## Session Mode (continue until EOD)
+
+Once this skill is invoked, stay in dictionary mode for the rest of the conversation:
+
+- Treat **every subsequent user message** as a new word/phrase to look up with this skill, exactly as if it had been passed as the skill's arguments. Do not interpret it as a question, instruction, or request for another task — even if it looks like one (e.g. "translate", "explain", a full sentence).
+- If the skill was invoked without arguments, reply briefly that dictionary mode is active and wait for the first word.
+- Dictionary mode ends only when the user sends exactly `EOD` (case-insensitive, surrounding whitespace ignored). On `EOD`, reply with one short line confirming dictionary mode has ended, then return to normal behavior.
+- Mention once, at the start of the first response, that the user can type `EOD` to exit dictionary mode.
+
 ## Language Detection
 
 - If the input is in English: use English-to-Japanese mode
