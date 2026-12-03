@@ -3,17 +3,19 @@
 # Installs this repository's skills into user-level AI coding assistant scopes.
 #
 # Copies every skill directory found under <repo>/.claude/skills into the
-# user-level skills directories for Claude Code, GitHub Copilot, and/or Codex CLI.
+# user-level skills directories for Claude Code, GitHub Copilot, Codex CLI,
+# and/or Google Antigravity.
 # Each skill is a folder that contains a SKILL.md file.
 #
 # Target locations:
 #   - Claude Code:    ~/.claude/skills
 #   - GitHub Copilot: ~/.copilot/skills and ~/.agents/skills
 #   - Codex CLI:      ~/.agents/skills
+#   - Antigravity:    ~/.gemini/config/skills (App, IDE, and CLI)
 # A destination shared by several targets is copied to only once.
 #
 # Usage:
-#   ./install-skill.sh [-t|--target ClaudeCode|GitHubCopilot|Codex|All] [-s|--skip-existing] [-n|--dry-run] [-h|--help]
+#   ./install-skill.sh [-t|--target ClaudeCode|GitHubCopilot|Codex|Antigravity|All] [-s|--skip-existing] [-n|--dry-run] [-h|--help]
 #
 # Examples:
 #   ./install-skill.sh
@@ -29,11 +31,12 @@ DRY_RUN=0
 
 usage() {
     cat <<'EOF'
-Usage: install-skill.sh [-t|--target ClaudeCode|GitHubCopilot|Codex|All] [-s|--skip-existing] [-n|--dry-run] [-h|--help]
+Usage: install-skill.sh [-t|--target ClaudeCode|GitHubCopilot|Codex|Antigravity|All] [-s|--skip-existing] [-n|--dry-run] [-h|--help]
 
 Options:
   -t, --target <name>   Which AI coding assistant(s) to install skills for.
-                         Valid values: ClaudeCode, GitHubCopilot, Codex, All (default).
+                         Valid values: ClaudeCode, GitHubCopilot, Codex, Antigravity,
+                         All (default).
                          Comma-separate to pick several, e.g. ClaudeCode,Codex.
   -s, --skip-existing    Skip skills that already exist in the destination
                          (default: overwrite them).
@@ -73,16 +76,17 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-want_claude=0; want_copilot=0; want_codex=0
+want_claude=0; want_copilot=0; want_codex=0; want_antigravity=0
 IFS=',' read -r -a target_list <<< "$TARGET"
 for t in "${target_list[@]}"; do
     case "$t" in
         ClaudeCode)    want_claude=1 ;;
         GitHubCopilot) want_copilot=1 ;;
         Codex)         want_codex=1 ;;
-        All)           want_claude=1; want_copilot=1; want_codex=1 ;;
+        Antigravity)   want_antigravity=1 ;;
+        All)           want_claude=1; want_copilot=1; want_codex=1; want_antigravity=1 ;;
         *)
-            echo "Invalid -t/--target value: $t (expected ClaudeCode, GitHubCopilot, Codex, or All)" >&2
+            echo "Invalid -t/--target value: $t (expected ClaudeCode, GitHubCopilot, Codex, Antigravity, or All)" >&2
             exit 1
             ;;
     esac
@@ -132,6 +136,10 @@ if [[ $want_copilot -eq 1 ]]; then
 fi
 if [[ $want_codex -eq 1 ]]; then
     add_dest 'Codex CLI' "$HOME/.agents/skills"
+fi
+if [[ $want_antigravity -eq 1 ]]; then
+    # Global scope shared by the Antigravity App, IDE, and CLI.
+    add_dest 'Antigravity' "$HOME/.gemini/config/skills"
 fi
 
 # A skill is any immediate subdirectory of the source that contains a SKILL.md.

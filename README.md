@@ -1,6 +1,6 @@
 # generic-agent-skills
 
-A collection of reusable skills for AI coding assistants (Claude Code, GitHub Copilot, Codex CLI).
+A collection of reusable skills for AI coding assistants (Claude Code, GitHub Copilot, Codex CLI, Google Antigravity).
 
 Skills are modular capabilities that extend AI coding assistants with specialized knowledge and workflows. This repository provides a curated set of skills that can be installed into your user-level configuration.
 
@@ -9,7 +9,7 @@ Skills are modular capabilities that extend AI coding assistants with specialize
 Use the [Install-Skill.ps1](Install-Skill.ps1) script to copy skills from this repository into your AI coding assistant's configuration:
 
 ```powershell
-# Install to Claude Code, GitHub Copilot, and Codex CLI (default)
+# Install to Claude Code, GitHub Copilot, Codex CLI, and Antigravity (default)
 ./Install-Skill.ps1
 
 # Install to Claude Code only
@@ -20,6 +20,9 @@ Use the [Install-Skill.ps1](Install-Skill.ps1) script to copy skills from this r
 
 # Install to Codex CLI only
 ./Install-Skill.ps1 -Target Codex
+
+# Install to Google Antigravity only
+./Install-Skill.ps1 -Target Antigravity
 
 # Install to several targets
 ./Install-Skill.ps1 -Target ClaudeCode, Codex
@@ -43,6 +46,7 @@ The script installs skills to the following user-level directories:
 - **Claude Code**: `~/.claude/skills`
 - **GitHub Copilot**: `~/.copilot/skills` and `~/.agents/skills`
 - **Codex CLI**: `~/.agents/skills` (shared with GitHub Copilot; copied once)
+- **Google Antigravity**: `~/.gemini/config/skills` (shared by the Antigravity App, IDE, and CLI)
 
 On macOS/Linux without PowerShell, [install-skill.sh](install-skill.sh) offers the same options (`--target ClaudeCode,Codex`, `--skip-existing`, `--dry-run`).
 

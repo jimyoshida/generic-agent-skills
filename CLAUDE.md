@@ -21,6 +21,8 @@ of `.claude/skills/` that contains a `SKILL.md`. Targets:
 - GitHub Copilot → `~/.copilot/skills` **and** `~/.agents/skills`
 - Codex CLI → `~/.agents/skills` (same dir as Copilot's shared target; the
   installers de-duplicate it so it is copied once)
+- Google Antigravity → `~/.gemini/config/skills` (global scope shared by the
+  Antigravity App, IDE, and CLI)
 
 `install-skill.sh` is the bash equivalent (`--target`, `--skip-existing`, `--dry-run`).
 
@@ -28,6 +30,7 @@ of `.claude/skills/` that contains a `SKILL.md`. Targets:
 ./Install-Skill.ps1                       # install to all targets (default)
 ./Install-Skill.ps1 -Target ClaudeCode    # Claude Code only
 ./Install-Skill.ps1 -Target Codex         # Codex CLI only
+./Install-Skill.ps1 -Target Antigravity   # Google Antigravity only
 ./Install-Skill.ps1 -SkipExisting         # keep existing (default is overwrite)
 ./Install-Skill.ps1 -WhatIf               # dry run, no changes
 ```
@@ -48,8 +51,8 @@ discovery. Convention observed across existing skills:
 
 Bundled helper scripts go in the skill's own `scripts/` directory. Reference them
 **relative to the skill directory** (e.g. `<this-skill-dir>/scripts/foo.py`), not
-via a hardcoded `~/.claude/...` path — the same source installs to three different
-locations, so a hardcoded scope path breaks under Copilot/Codex targets.
+via a hardcoded `~/.claude/...` path — the same source installs to several different
+locations, so a hardcoded scope path breaks under Copilot/Codex/Antigravity targets.
 
 ## Testing a skill
 

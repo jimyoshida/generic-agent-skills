@@ -7,18 +7,20 @@
 
 .DESCRIPTION
     Copies every skill directory found under <repo>/.claude/skills into the
-    user-level skills directories for Claude Code, GitHub Copilot, and/or Codex CLI.
+    user-level skills directories for Claude Code, GitHub Copilot, Codex CLI,
+    and/or Google Antigravity.
     Each skill is a folder that contains a SKILL.md file.
 
     Target locations:
     - Claude Code: ~/.claude/skills
     - GitHub Copilot: ~/.copilot/skills and ~/.agents/skills
     - Codex CLI: ~/.agents/skills
+    - Antigravity (App, IDE, and CLI): ~/.gemini/config/skills
     A destination shared by several targets is copied to only once.
 
 .PARAMETER Target
     Which AI coding assistant(s) to install skills for.
-    Valid values: 'ClaudeCode', 'GitHubCopilot', 'Codex', 'All' (default).
+    Valid values: 'ClaudeCode', 'GitHubCopilot', 'Codex', 'Antigravity', 'All' (default).
     One or more values may be given, e.g. -Target ClaudeCode, Codex.
 
 .PARAMETER SkipExisting
@@ -42,11 +44,14 @@
 
 .EXAMPLE
     ./Install-Skill.ps1 -Target Codex
+
+.EXAMPLE
+    ./Install-Skill.ps1 -Target Antigravity
 #>
 
 [CmdletBinding(SupportsShouldProcess)]
 param(
-    [ValidateSet('ClaudeCode', 'GitHubCopilot', 'Codex', 'All')]
+    [ValidateSet('ClaudeCode', 'GitHubCopilot', 'Codex', 'Antigravity', 'All')]
     [string[]]$Target = 'All',
 
     [switch]$SkipExisting,
@@ -72,6 +77,10 @@ if ($all -or $Target -contains 'GitHubCopilot') {
 }
 if ($all -or $Target -contains 'Codex') {
     $DestDirs += @{ Name = 'Codex CLI'; Path = Join-Path $HOME '.agents/skills' }
+}
+if ($all -or $Target -contains 'Antigravity') {
+    # Global scope shared by the Antigravity App, IDE, and CLI.
+    $DestDirs += @{ Name = 'Antigravity'; Path = Join-Path $HOME '.gemini/config/skills' }
 }
 
 # Merge targets that share a destination (~/.agents/skills) so it is copied once.
