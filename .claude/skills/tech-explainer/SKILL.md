@@ -5,7 +5,7 @@ description: Explain a technology, technique, tool, platform, or concept using a
 
 # Tech Explainer
 
-Explain a given technology, technique, tool, platform, or concept using the structured format below. Use the context7 MCP tools to fetch up-to-date documentation when available. Write clearly and concisely in English.
+Explain a given technology, technique, tool, platform, or concept using the structured format below. Use the context7 MCP tools to fetch up-to-date documentation when available. Write clearly and concisely in Japanese.
 
 ## Trigger
 
