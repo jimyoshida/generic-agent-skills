@@ -6,6 +6,7 @@ Usage:
 
 Input JSON:
 {
+  "theme": "<theme>",            (optional; shown in the title)
   "date": "YYYY-MM-DD",
   "generated": "YYYY-MM-DD HH:MM",
   "categories": [
@@ -49,7 +50,11 @@ def main():
     with open(a.inp, encoding="utf-8") as f:
         d = json.load(f)
 
-    title = f"デイリーニュースダイジェスト — {d['date']}"
+    theme = (d.get("theme") or "").strip()
+    title = "デイリーニュースダイジェスト"
+    if theme:
+        title += f"「{theme}」"
+    title += f" — {d['date']}"
     parts = [
         "<!doctype html>", '<html lang="ja"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
@@ -59,6 +64,9 @@ def main():
     for i, c in enumerate(d["categories"]):
         parts.append(f'<a href="#cat{i}">{escape(c["name"])}</a>')
     parts.append("</nav>")
+    if not d["categories"]:
+        msg = "テーマに関連する記事はありませんでした。" if theme else "取得できた記事はありませんでした。"
+        parts.append(f'<p class="empty">{msg}</p>')
     for i, c in enumerate(d["categories"]):
         parts.append(f'<section id="cat{i}"><h2>{escape(c["name"])}</h2>')
         arts = c.get("articles") or []
