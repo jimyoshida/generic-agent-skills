@@ -39,6 +39,10 @@ By default existing skills are **overwritten**, so re-running syncs edits to
 already-installed copies — use `-SkipExisting` (`--skip-existing`) to keep them.
 `-Force`/`--force` is still accepted as a no-op for backward compatibility.
 
+The two installers are kept at feature parity, and the target list is repeated in
+several places: each script's header comment, its target-selection logic, and
+`README.md`'s "Installation Locations". A change to targets or options touches all of them.
+
 ## Authoring a skill
 
 Each skill is a directory with a `SKILL.md` whose YAML frontmatter drives
@@ -47,12 +51,18 @@ discovery. Convention observed across existing skills:
 - `name` (required, kebab-case) and `description` (required) — the `description`
   is trigger-heavy: it lists the exact user phrases/keywords that should activate
   the skill, since that string is what the assistant matches on.
-- Optional: `version`, `allowed-tools` (restrict tool access).
+- Many skills produce Japanese output; their descriptions mix Japanese and English
+  trigger phrases (and often an input marker such as `【テーマ】` the user can pass).
+- Optional: `version`, `allowed-tools` (restrict tool access), `argument-hint`
+  (e.g. `<theme>`, for skills that take an argument).
 
 Bundled helper scripts go in the skill's own `scripts/` directory. Reference them
 **relative to the skill directory** (e.g. `<this-skill-dir>/scripts/foo.py`), not
 via a hardcoded `~/.claude/...` path — the same source installs to several different
 locations, so a hardcoded scope path breaks under Copilot/Codex/Antigravity targets.
+Existing helper scripts are Python using only the standard library (nothing to install).
+
+Commit history uses one commit per new skill, titled `Add <name> skill`.
 
 ## Testing a skill
 
