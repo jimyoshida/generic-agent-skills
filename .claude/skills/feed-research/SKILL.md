@@ -1,13 +1,13 @@
 ---
 name: feed-research
-description: Takes a theme as its argument, collects articles from the past 24 hours from the RSS/Atom feeds listed in an OPML file, keeps only the articles related to that theme, and saves a Japanese "daily news digest" HTML report grouped by the categories defined in the OPML. Use for requests like "生成AIについてニュースダイジェストを作って", "今朝のフィードから半導体関連をまとめて", "make a news digest about <theme>", "feed research <theme>", or for a scheduled morning run on a theme.
-version: 2.0.0
+description: Takes a theme as its argument, collects articles from the past 24 hours from the RSS/Atom feeds listed in an OPML file, keeps only the articles related to that theme, and saves a Japanese "daily news digest" Markdown report `feed-research-<theme>.md`, grouped by the categories defined in the OPML, in the current working directory. Use for requests like "生成AIについてニュースダイジェストを作って", "今朝のフィードから半導体関連をまとめて", "make a news digest about <theme>", "feed research <theme>", or for a scheduled morning run on a theme.
+version: 3.0.0
 argument-hint: <theme>
 ---
 
 # feed-research — Daily news digest
 
-Collect the latest articles from the past 24 hours from the RSS feeds in an OPML file, keep only those related to the given theme, and save an HTML report grouped by category.
+Collect the latest articles from the past 24 hours from the RSS feeds in an OPML file, keep only those related to the given theme, and save a Markdown report grouped by category.
 
 ## Argument: theme
 
@@ -20,7 +20,7 @@ Collect the latest articles from the past 24 hours from the RSS feeds in an OPML
 - Skill directory: the directory that contains this SKILL.md (referred to below as `<this-skill-dir>`). The same source is installed to several locations (`~/.claude/skills`, `~/.copilot/skills`, `~/.agents/skills`), so always resolve the bundled scripts relative to this directory, never through a fixed path.
 - OPML: `~/Documents/my.opml` (`%USERPROFILE%\Documents\my.opml` on Windows)
   - If it is missing, do not substitute another file; ask the user where it is.
-- Output: `~/Documents/news-digest-YYYY-MM-DD-<theme>.html` (today's date; `%USERPROFILE%\Documents\...` on Windows). Overwrite an existing file.
+- Output: `feed-research-<theme>.md` in the current working directory. Overwrite an existing file.
   - `<theme>` is the theme made safe for a file name: replace whitespace and the characters `\ / : * ? " < > |` with `-`, collapse repeated `-`, and trim `-` from both ends. Japanese characters may stay as they are.
 - Put intermediate files (JSON) in a temporary directory (the session scratchpad if the assistant has one), never in the working directory.
 
@@ -74,24 +74,25 @@ Write the chosen articles to `digest.json` in the temp directory, in this format
 }
 ```
 
-- Keep the categories in the order they appear in the OPML (the order in `feeds.json`), and **include only categories that have at least one related article**. If no article in any category is related, write `"categories": []` (the page then shows 「テーマに関連する記事はありませんでした。」).
+- Keep the categories in the order they appear in the OPML (the order in `feeds.json`), and **include only categories that have at least one related article**. If no article in any category is related, write `"categories": []` (the file then shows 「テーマに関連する記事はありませんでした。」).
 - **Keep titles in their original language.** Write the summary **in Japanese, about 200–300 characters (roughly 4–6 sentences)**, based on `body` and `summary` (translate English articles too). Cover what happened or what the article argues, the key facts and figures (who, what, numbers, dates), and the background or significance. Emphasize the aspects related to the theme. Use only facts stated in the source text; never pad with guesses. If the source text is too short for that length, write a shorter summary from what is there. If there is no text at all, leave `summary` as an empty string.
 
-### 4. Render and save the HTML
+### 4. Render and save the Markdown
 
 ```bash
 python "<this-skill-dir>/scripts/render_digest.py" \
-  --in "<temp dir>/digest.json" --out ~/Documents/news-digest-YYYY-MM-DD-<theme>.html
+  --in "<temp dir>/digest.json" --out "feed-research-<theme>.md"
 ```
 
-The generated HTML follows this Markdown structure (headings, publish time, summary, footer):
+The generated file has this structure (headings, publish time and source, summary, footer). Feed text is escaped for Markdown, and only `http(s)` URLs become links:
 
 ```markdown
 # デイリーニュースダイジェスト「<theme>」 — YYYY-MM-DD
 
 ## <Category name (only categories with related articles)>
 ### [Article title](URL)
-> 公開: YYYY-MM-DD HH:MM
+> 公開: YYYY-MM-DD HH:MM ・ Feed name
+
 Summary (about 200–300 characters, if available)
 ...
 ---
