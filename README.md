@@ -36,8 +36,10 @@ Use the [Install-Skill.ps1](Install-Skill.ps1) script to copy skills from this r
 
 ### Requirements
 
-- PowerShell 7.0 or later
-- Windows, macOS, or Linux
+One of:
+
+- PowerShell 7.0 or later, for [Install-Skill.ps1](Install-Skill.ps1) (Windows, macOS, or Linux)
+- bash, for [install-skill.sh](install-skill.sh) (macOS, Linux, or Git Bash/WSL on Windows)
 
 ### Installation Locations
 
