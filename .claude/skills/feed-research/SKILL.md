@@ -1,13 +1,13 @@
 ---
 name: feed-research
-description: Takes a theme as its argument, collects articles from the past 24 hours from the RSS/Atom feeds listed in an OPML file, keeps only the articles related to that theme, and saves a Japanese "daily news digest" Markdown report `feed-research-<theme>.md`, grouped by the categories defined in the OPML, in the current working directory. Use for requests like "生成AIについてニュースダイジェストを作って", "今朝のフィードから半導体関連をまとめて", "make a news digest about <theme>", "feed research <theme>", or for a scheduled morning run on a theme.
-version: 3.0.0
+description: Takes a theme as its argument, collects articles from the past 7 days from the RSS/Atom feeds listed in an OPML file, keeps only the articles related to that theme (the 20 most recent if there are more), and saves a Japanese "weekly news digest" Markdown report `feed-research-<theme>.md`, grouped by the categories defined in the OPML, in the current working directory. Use for requests like "生成AIについてニュースダイジェストを作って", "今週のフィードから半導体関連をまとめて", "make a news digest about <theme>", "feed research <theme>", or for a scheduled weekly run on a theme.
+version: 4.0.0
 argument-hint: <theme>
 ---
 
-# feed-research — Daily news digest
+# feed-research — Weekly news digest
 
-Collect the latest articles from the past 24 hours from the RSS feeds in an OPML file, keep only those related to the given theme, and save a Markdown report grouped by category.
+Collect the articles from the past 7 days (168 hours) from the RSS feeds in an OPML file, keep only those related to the given theme (at most the 20 most recent), and save a Markdown report grouped by category.
 
 ## Argument: theme
 
@@ -28,16 +28,16 @@ Collect the latest articles from the past 24 hours from the RSS feeds in an OPML
 
 ### 1. Fetch the feeds
 
-The bundled script reads the OPML, fetches every feed in parallel, filters by date, and then downloads each kept article's page to extract its text (Python 3, standard library only; about 10 seconds for ~20 feeds).
+The bundled script reads the OPML, fetches every feed in parallel, filters by date, and then downloads each kept article's page to extract its text (Python 3, standard library only; a week of articles from ~20 feeds can take a minute or more because every article page is downloaded).
 
 ```bash
 python "<this-skill-dir>/scripts/fetch_feeds.py" \
   --opml ~/Documents/my.opml \
-  --hours 24 --out "<temp dir>/feeds.json"
+  --hours 168 --out "<temp dir>/feeds.json"
 ```
 
 - Categories are the `text` of the top-level `outline` elements in the OPML. Never assume fixed category names; use whatever the OPML defines.
-- For each feed, it keeps articles whose `pubDate` / `dc:date` / `published` / `updated` falls within the past 24 hours. Older articles are discarded, and so are articles with no date (counted in `undated`). A feed with nothing in the window contributes no articles.
+- For each feed, it keeps articles whose `pubDate` / `dc:date` / `published` / `updated` falls within the past 7 days (168 hours). Older articles are discarded, and so are articles with no date (counted in `undated`). A feed with nothing in the window contributes no articles.
 - Each article has `summary` (the longest description-like field in the feed, up to 1,000 characters) and `body` (text extracted from the article page: meta description plus paragraphs, up to 3,000 characters; empty if the page could not be read or is paywalled). `body` may contain site boilerplate such as donation appeals or newsletter prompts; ignore it.
 - A feed that fails to fetch or parse is skipped, with `"ok": false` and an `error` message.
 - It prints per-category counts to stderr; use them to get an overview.
@@ -47,13 +47,14 @@ If the script cannot run (for example, Python is not installed), fetch the XML o
 
 ### 2. Choose articles related to the theme
 
-Read `feeds.json` and choose, for each category, **only the articles related to the theme**. There is no limit on the number of articles per category.
+Read `feeds.json` and choose **only the articles related to the theme**.
 
 - Judge relevance from each article's `title`, `summary`, and `body`, by meaning rather than exact keyword match: include synonyms, translations (Japanese ⇔ English), sub-topics, and closely related entities (products, companies, people, laws) of the theme.
 - Keep an article only if the theme is a substantial subject of it. Exclude articles that merely mention the theme in passing, in a link list, or in site boilerplate.
-- Never add articles that are not in `feeds.json`, and never add articles older than 24 hours.
-- Merge duplicate coverage of the same story into one entry. Exclude ads, PR pieces, and job postings.
+- Never add articles that are not in `feeds.json`, and never add articles older than 7 days.
+- Merge duplicate coverage of the same story into one entry (it counts as one article; use the latest `published` among the merged items). Exclude ads, PR pieces, and job postings.
 - Include both Japanese and English articles.
+- **Limit: 20 articles in total.** If more than 20 related articles remain after the steps above, keep the 20 with the latest `published` across all categories and drop the rest (the cap is on the whole digest, not per category). Within each category, list articles newest first.
 
 ### 3. Write the digest JSON
 
@@ -87,7 +88,7 @@ python "<this-skill-dir>/scripts/render_digest.py" \
 The generated file has this structure (headings, publish time and source, summary, footer). Feed text is escaped for Markdown, and only `http(s)` URLs become links:
 
 ```markdown
-# デイリーニュースダイジェスト「<theme>」 — YYYY-MM-DD
+# ウィークリーニュースダイジェスト「<theme>」 — YYYY-MM-DD
 
 ## <Category name (only categories with related articles)>
 ### [Article title](URL)
@@ -101,7 +102,7 @@ Summary (about 200–300 characters, if available)
 
 ### 5. Report back
 
-Briefly report, in Japanese, the theme, the saved file path, the number of related articles per category (and the total number of articles fetched, for comparison), and the number of feeds that failed (with their names if useful).
+Briefly report, in Japanese, the theme, the saved file path, the number of related articles per category (and the total number of articles fetched, for comparison; if the 20-article cap applied, say how many related articles there were before it), and the number of feeds that failed (with their names if useful).
 
 ## Notes
 

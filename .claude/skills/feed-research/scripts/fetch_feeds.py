@@ -2,7 +2,7 @@
 """Fetch RSS/Atom feeds listed in an OPML file and emit recent articles as JSON.
 
 Standard library only. Usage:
-    python fetch_feeds.py --opml FILE [--hours 24] [--no-pages]
+    python fetch_feeds.py --opml FILE [--hours 168] [--no-pages]
                           [--max-feeds-per-category N] [--out FILE]
 
 By default it also downloads each kept article's web page and extracts its
@@ -11,7 +11,7 @@ so that a longer summary can be written than the feed description allows.
 
 Output JSON:
 {
-  "generated_at": "...", "window_hours": 24,
+  "generated_at": "...", "window_hours": 168,
   "categories": [
     {"name": "<category>",
      "feeds": [{"title": ..., "url": ..., "ok": true, "error": null,
@@ -226,7 +226,7 @@ def load_opml(path, max_feeds):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--opml", required=True)
-    ap.add_argument("--hours", type=int, default=24)
+    ap.add_argument("--hours", type=int, default=168)
     ap.add_argument("--no-pages", action="store_true", help="do not download article pages")
     ap.add_argument("--body-chars", type=int, default=3000)
     ap.add_argument("--max-feeds-per-category", type=int, default=0, help="0 = all feeds")

@@ -49,7 +49,7 @@ def main():
         d = json.load(f)
 
     theme = (d.get("theme") or "").strip()
-    title = "デイリーニュースダイジェスト"
+    title = "ウィークリーニュースダイジェスト"
     if theme:
         title += f"「{md(theme)}」"
     title += f" — {d['date']}"
