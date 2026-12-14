@@ -1,11 +1,11 @@
 ---
-name: feed-research
-description: Takes a theme as its argument, collects articles from the past 7 days from the RSS/Atom feeds listed in an OPML file, keeps only the articles related to that theme (the 20 most recent if there are more), and saves a Japanese "weekly news digest" Markdown report `feed-research-<theme>.md`, grouped by the categories defined in the OPML, in the current working directory. Use for requests like "生成AIについてニュースダイジェストを作って", "今週のフィードから半導体関連をまとめて", "make a news digest about <theme>", "feed research <theme>", or for a scheduled weekly run on a theme.
+name: news-digest
+description: Takes a theme as its argument, collects articles from the past 7 days from the RSS/Atom feeds listed in an OPML file, keeps only the articles related to that theme (the 20 most recent if there are more), and saves a Japanese "weekly news digest" Markdown report `news-digest-<theme>.md`, grouped by the categories defined in the OPML, in the current working directory. Use for requests like "生成AIについてニュースダイジェストを作って", "今週のフィードから半導体関連をまとめて", "make a news digest about <theme>", "news digest <theme>", or for a scheduled weekly run on a theme.
 version: 4.0.0
 argument-hint: <theme>
 ---
 
-# feed-research — Weekly news digest
+# news-digest — Weekly news digest
 
 Collect the articles from the past 7 days (168 hours) from the RSS feeds in an OPML file, keep only those related to the given theme (at most the 20 most recent), and save a Markdown report grouped by category.
 
@@ -20,7 +20,7 @@ Collect the articles from the past 7 days (168 hours) from the RSS feeds in an O
 - Skill directory: the directory that contains this SKILL.md (referred to below as `<this-skill-dir>`). The same source is installed to several locations (`~/.claude/skills`, `~/.copilot/skills`, `~/.agents/skills`), so always resolve the bundled scripts relative to this directory, never through a fixed path.
 - OPML: `~/Documents/my.opml` (`%USERPROFILE%\Documents\my.opml` on Windows)
   - If it is missing, do not substitute another file; ask the user where it is.
-- Output: `feed-research-<theme>.md` in the current working directory. Overwrite an existing file.
+- Output: `news-digest-<theme>.md` in the current working directory. Overwrite an existing file.
   - `<theme>` is the theme made safe for a file name: replace whitespace and the characters `\ / : * ? " < > |` with `-`, collapse repeated `-`, and trim `-` from both ends. Japanese characters may stay as they are.
 - Put intermediate files (JSON) in a temporary directory (the session scratchpad if the assistant has one), never in the working directory.
 
@@ -82,7 +82,7 @@ Write the chosen articles to `digest.json` in the temp directory, in this format
 
 ```bash
 python "<this-skill-dir>/scripts/render_digest.py" \
-  --in "<temp dir>/digest.json" --out "feed-research-<theme>.md"
+  --in "<temp dir>/digest.json" --out "news-digest-<theme>.md"
 ```
 
 The generated file has this structure (headings, publish time and source, summary, footer). Feed text is escaped for Markdown, and only `http(s)` URLs become links:

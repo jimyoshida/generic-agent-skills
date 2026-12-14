@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Render a curated digest JSON into the feed-research Markdown file.
+"""Render a curated digest JSON into the news-digest Markdown file.
 
 Usage:
-    python render_digest.py --in digest.json --out feed-research-<theme>.md
+    python render_digest.py --in digest.json --out news-digest-<theme>.md
 
 Input JSON:
 {

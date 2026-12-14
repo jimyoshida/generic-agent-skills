@@ -36,7 +36,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
-UA = "Mozilla/5.0 (compatible; feed-research/1.0)"
+UA = "Mozilla/5.0 (compatible; news-digest/1.0)"
 TIMEOUT = 20
 
 
