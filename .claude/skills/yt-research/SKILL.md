@@ -38,7 +38,7 @@ python "<this-skill-dir>/scripts/yt_research.py" "<theme>" --out-dir "<temp dir>
 
 What the script does:
 
-- Fetches 80 candidates by relevance with `ytsearch80:<theme>`, then fetches each video's metadata (views, channel subscribers, upload date, description, tags, …) in parallel.
+- Fetches 80 candidates by relevance with `ytsearch80:<theme>`, then fetches each video's metadata (views, likes, channel subscribers, upload date, description, tags, …) in parallel.
 - Keeps videos uploaded within the last 180 days, ranks them by `views ÷ subscribers`, and takes the top 10. Videos whose subscriber count is hidden, and videos with fewer than 1,000 views (noise from tiny channels where the ratio balloons), are excluded.
 - Downloads subtitles for the top 10 — manual subtitles first, auto-captions otherwise, language `ja` then `en` — and saves them as plain text in `transcripts/<id>.txt`.
 - Writes `videos.json` with the top list (`top`) and the remaining candidates (`others`). Progress goes to stderr.
@@ -81,9 +81,9 @@ Write `yt-research-<theme>.md` in Japanese (keep video titles in their original 
 
 ## 1. 登録者比 上位 10 本
 
-| # | タイトル | チャンネル | 登録者数 | 再生数 | 倍率 | 投稿日 | 長さ |
-|---|---|---|---|---|---|---|---|
-| 1 | [タイトル](URL) | チャンネル名 | 1.2万 | 35.6万 | 29.7倍 | YYYY-MM-DD | 12:34 |
+| # | タイトル | チャンネル | 登録者数 | 再生数 | 倍率 | 高評価数 | 投稿日 | 長さ |
+|---|---|---|---|---|---|---|---|---|
+| 1 | [タイトル](URL) | チャンネル名 | 1.2万 | 35.6万 | 29.7倍 | 8,200 | YYYY-MM-DD | 12:34 |
 
 ## 2. 各動画の考察
 
@@ -117,6 +117,7 @@ Write `yt-research-<theme>.md` in Japanese (keep video titles in their original 
 ```
 
 - Format numbers for readability (e.g. 12,345 → 1.2万; ratio to one decimal place). Write length as `mm:ss` (`h:mm:ss` for an hour or more).
+- 「高評価数」 comes from `likes` in `videos.json`. When it is `null` (the channel hides its like count), write 「非公開」, not 0.
 - Keep 「共通して語られている内容」 and 「作り方の特徴」 separate. The former answers what the user most wants to know: what the videos have in common in what they say.
 
 ### 6. Report back
