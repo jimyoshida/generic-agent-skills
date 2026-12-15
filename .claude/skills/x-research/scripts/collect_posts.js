@@ -4,7 +4,7 @@
 // Run with the browser's "execute JavaScript in page" tool while the tab is on
 //   https://x.com/search?q=<query>&f=top
 // Optional settings, prepended as a line before this script:
-//   window.__XR = { target: 80, days: 180, top: 10, minViews: 10000 };
+//   window.__XR = { target: 80, days: 90, top: 10, minViews: 10000 };
 //
 // It scrolls the results at a human-like pace and reads the post data the page has
 // already loaded for display (original text, views, likes, author followers, ...).
@@ -19,7 +19,8 @@
 // Navigate to the search page again to start over.
 (() => {
   if (window.__XR_STATUS) return window.__XR_STATUS;
-  const cfg = Object.assign({ target: 80, days: 180, top: 10, minViews: 10000 }, window.__XR || {});
+  const cfg = Object.assign({ target: 80, days: 90, top: 10, minViews: 10000 }, window.__XR || {});
+  cfg.days = Math.min(cfg.days, 90); // research is limited to the last 90 days
   const S = { posts: {}, unreadable: 0 };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const num = (v) => (v == null || v === '' || Number.isNaN(Number(v)) ? null : Number(v));

@@ -1,13 +1,13 @@
 ---
 name: x-research
-description: Takes a theme, uses a browser (Claude in Chrome) to search X (Twitter) for posts on it from the last six months, picks the 10 with the highest views-to-followers ratio (posts that "punched above their account's weight"), reads each post with its thread, and writes a Japanese Markdown report `x-research-<theme>.md` analysing why each one spread and summarising, in a table, what the posts have in common. Use whenever the user wants to research what makes X posts on a topic succeed — e.g. "Xで〇〇のバズってるポストを分析して", "〇〇についてXで伸びてる投稿を調べて", "フォロワーに対して表示回数が多いポストを調べて", "伸びてるツイートの共通点をまとめて", "Xリサーチ 〇〇", "Twitterで〇〇をリサーチして", "research viral X posts / tweets about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention views or the ratio explicitly.
+description: Takes a theme, uses a browser (Claude in Chrome) to search X (Twitter) for posts on it from the last 90 days, picks the 10 with the highest views-to-followers ratio (posts that "punched above their account's weight"), reads each post with its thread, and writes a Japanese Markdown report `x-research-<theme>.md` analysing why each one spread and summarising, in a table, what the posts have in common. Use whenever the user wants to research what makes X posts on a topic succeed — e.g. "Xで〇〇のバズってるポストを分析して", "〇〇についてXで伸びてる投稿を調べて", "フォロワーに対して表示回数が多いポストを調べて", "伸びてるツイートの共通点をまとめて", "Xリサーチ 〇〇", "Twitterで〇〇をリサーチして", "research viral X posts / tweets about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention views or the ratio explicitly.
 version: 1.0.0
 argument-hint: <theme>
 ---
 
 # x-research — X posts that outperform their account's following
 
-From X posts on a theme from the last six months, pick the 10 with the most views relative to their author's follower count, read them in full, analyse why they spread, and summarise what they have in common in a Markdown report.
+From X posts on a theme from the last 90 days, pick the 10 with the most views relative to their author's follower count, read them in full, analyse why they spread, and summarise what they have in common in a Markdown report.
 
 The ratio, not the raw view count, is the selection criterion because it surfaces posts that spread on the strength of **the post itself — its hook, angle and format** — rather than on a big account's existing audience. Keep that lens throughout the analysis: what in the post made people stop, save and share?
 
@@ -36,7 +36,7 @@ The ratio, not the raw view count, is the selection criterion because it surface
 Follow the browser tool's own session rules (Claude in Chrome: get the tab context first and work in a new tab). Navigate to the search, URL-encoding the query:
 
 ```
-https://x.com/search?q=<theme> since:<today minus 180 days, YYYY-MM-DD> min_faves:50 -filter:replies&f=top
+https://x.com/search?q=<theme> since:<today minus 90 days, YYYY-MM-DD> min_faves:50 -filter:replies&f=top
 ```
 
 ### 2. Collect and rank
@@ -54,7 +54,7 @@ The result holds the counts for the report, `top` (10 posts with full original t
 
 - Ads are excluded, as are posts under 10,000 views (below that the ratio is noise). If fewer than 10 posts qualify, the bar is lowered to 5,000 and then 1,000; `min_views_used` says which was used.
 - `reference_only: true` marks posts with under 5,000 views or an author with under 100 followers. Their ratio says little; they stay in the ranking but are reported as 参考値.
-- Settings go in a line before the script, e.g. `window.__XR = { target: 120, days: 90, top: 10, minViews: 10000 };`. `days` must match `since:`.
+- Settings go in a line before the script, e.g. `window.__XR = { target: 120, days: 30, top: 10, minViews: 10000 };`. `days` must match `since:`. 90 days is the maximum: use a shorter window if the user asks, but never a longer one, even when there are few results (the script caps `days` at 90).
 - Few results: search again with `min_faves:10`, then with a broader or translated theme, and say so in the report. If there are still too few, continue with what was found.
 - `NO POSTS` or `ERROR`: take a screenshot and tell the user what it shows. Never fill in numbers by guessing.
 
@@ -95,7 +95,7 @@ Write `x-research-<theme>.md` in Japanese (quote posts in their original languag
 # X リサーチ:「<theme>」
 
 - 調査日: YYYY-MM-DD
-- 対象: YYYY-MM-DD 以降のポスト（直近 180 日、リプライを除く）
+- 対象: YYYY-MM-DD 以降のポスト（直近 90 日、リプライを除く）
 - 検索式: `<query>`
 - 候補: 収集 N 件 → 広告を除いた期間内 N 件 → 表示 <min_views_used> 回以上 N 件 → フォロワー比上位 10 件
 - 指標: 表示回数 ÷ 投稿者のフォロワー数
