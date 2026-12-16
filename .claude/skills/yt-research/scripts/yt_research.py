@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find YouTube videos on a theme whose views are high relative to the channel's
+"""Find YouTube videos on a theme whose likes are high relative to the channel's
 subscriber count, and download their transcripts. Uses yt-dlp as an external
 command (``yt-dlp`` on PATH, or ``python -m yt_dlp``); otherwise standard library only.
 
@@ -19,6 +19,7 @@ videos.json:
   "top": [ {rank, id, url, title, channel, channel_url, subscribers, views,
             ratio, upload_date, duration, likes, comments, tags, description,
             transcript_file, transcript_lang, transcript_chars} ],
+  (ratio = likes / subscribers)
   "others": [ ...same fields minus transcript, sorted by ratio... ]
 }
 """
@@ -155,14 +156,15 @@ def main() -> None:
         if not up or up < cutoff:
             continue
         views = m.get("view_count") or 0
+        likes = m.get("like_count")  # None when the like count is hidden
         subs = m.get("channel_follower_count")
         rows.append({
             "id": m["id"], "url": m.get("webpage_url") or f"https://www.youtube.com/watch?v={m['id']}",
             "title": m.get("title"), "channel": m.get("channel"),
             "channel_url": m.get("channel_url"), "subscribers": subs, "views": views,
-            "ratio": round(views / subs, 2) if subs else None,
+            "ratio": round(likes / subs, 4) if subs and likes is not None else None,
             "upload_date": f"{up[:4]}-{up[4:6]}-{up[6:]}", "duration": m.get("duration"),
-            "likes": m.get("like_count"), "comments": m.get("comment_count"),
+            "likes": likes, "comments": m.get("comment_count"),
             "tags": (m.get("tags") or [])[:15], "description": (m.get("description") or "")[:1500],
         })
     print(f"metadata: {len(metas)} ok, {errors} failed, {len(rows)} within {a.days} days",
