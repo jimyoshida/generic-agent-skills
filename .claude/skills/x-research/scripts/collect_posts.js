@@ -1,5 +1,5 @@
 // x-research: collect posts from an X search results page and rank them by
-// views per author follower.
+// likes per author follower.
 //
 // Run with the browser's "execute JavaScript in page" tool while the tab is on
 //   https://x.com/search?q=<query>&f=top
@@ -84,7 +84,7 @@
     // Rank. Too few posts over minViews -> lower the bar step by step.
     const cutoff = Date.now() - cfg.days * 86400000;
     const inWindow = all.filter((p) => !p.promoted && p.posted && Date.parse(p.posted) >= cutoff);
-    const usable = inWindow.filter((p) => p.views != null && p.followers > 0);
+    const usable = inWindow.filter((p) => p.views != null && p.likes != null && p.followers > 0);
     let used = cfg.minViews;
     let eligible = [];
     for (const step of [cfg.minViews, 5000, 1000].filter((s, i) => i === 0 || s < cfg.minViews)) {
@@ -93,11 +93,11 @@
       if (eligible.length >= cfg.top) break;
     }
     for (const p of eligible) {
-      p.ratio = Math.round((p.views / p.followers) * 10) / 10;
-      p.like_rate_pct = p.likes == null ? null : Math.round((p.likes / p.views) * 10000) / 100;
+      p.ratio = Math.round((p.likes / p.followers) * 10000) / 10000; // likes / followers
+      p.like_rate_pct = Math.round((p.likes / p.views) * 10000) / 100;
       p.reference_only = p.views < 5000 || p.followers < 100;
     }
-    eligible.sort((a, b) => b.views / b.followers - a.views / a.followers);
+    eligible.sort((a, b) => b.likes / b.followers - a.likes / a.followers);
     const top = eligible.slice(0, cfg.top).map((p, i) => Object.assign({ rank: i + 1 }, p));
     const out = {
       query: new URLSearchParams(location.search).get('q') || '',
@@ -106,13 +106,13 @@
       collected: all.length,
       ads_excluded: all.filter((p) => p.promoted).length,
       in_window: inWindow.length,
-      no_views_or_followers: inWindow.length - usable.length,
+      missing_counts: inWindow.length - usable.length,
       min_views_requested: cfg.minViews,
       min_views_used: used,
       eligible: eligible.length,
       top,
       others: eligible.slice(cfg.top, cfg.top + 10).map((p) => ({
-        url: p.url, views: p.views, followers: p.followers, ratio: p.ratio, text: (p.article || p.text).slice(0, 80),
+        url: p.url, views: p.views, likes: p.likes, followers: p.followers, ratio: p.ratio, text: (p.article || p.text).slice(0, 80),
       })),
     };
     const pre = document.createElement('pre');

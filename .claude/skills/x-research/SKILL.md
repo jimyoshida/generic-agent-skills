@@ -1,15 +1,15 @@
 ---
 name: x-research
-description: Takes a theme, uses a browser (Claude in Chrome) to search X (Twitter) for posts on it from the last 90 days, picks the 10 with the highest views-to-followers ratio (posts that "punched above their account's weight"), reads each post with its thread, and writes a Japanese Markdown report `x-research-<theme>.md` analysing why each one spread and summarising, in a table, what the posts have in common. Use whenever the user wants to research what makes X posts on a topic succeed — e.g. "Xで〇〇のバズってるポストを分析して", "〇〇についてXで伸びてる投稿を調べて", "フォロワーに対して表示回数が多いポストを調べて", "伸びてるツイートの共通点をまとめて", "Xリサーチ 〇〇", "Twitterで〇〇をリサーチして", "research viral X posts / tweets about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention views or the ratio explicitly.
+description: Takes a theme, uses a browser (Claude in Chrome) to search X (Twitter) for posts on it from the last 90 days, picks the 10 with the highest likes-to-followers ratio (posts that "punched above their account's weight"), reads each post with its thread, and writes a Japanese Markdown report `x-research-<theme>.md` analysing why each one drew so many likes and summarising, in a table, what the posts have in common. Use whenever the user wants to research what makes X posts on a topic succeed — e.g. "Xで〇〇のバズってるポストを分析して", "〇〇についてXで伸びてる投稿を調べて", "フォロワーに対していいねが多いポストを調べて", "伸びてるツイートの共通点をまとめて", "Xリサーチ 〇〇", "Twitterで〇〇をリサーチして", "research viral X posts / tweets about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention likes or the ratio explicitly.
 version: 1.0.0
 argument-hint: <theme>
 ---
 
 # x-research — X posts that outperform their account's following
 
-From X posts on a theme from the last 90 days, pick the 10 with the most views relative to their author's follower count, read them in full, analyse why they spread, and summarise what they have in common in a Markdown report.
+From X posts on a theme from the last 90 days, pick the 10 with the most likes relative to their author's follower count, read them in full, analyse why they drew so many likes, and summarise what they have in common in a Markdown report.
 
-The ratio, not the raw view count, is the selection criterion because it surfaces posts that spread on the strength of **the post itself — its hook, angle and format** — rather than on a big account's existing audience. Keep that lens throughout the analysis: what in the post made people stop, save and share?
+The ratio, not the raw like count, is the selection criterion because it surfaces posts that won people over on the strength of **the post itself — its hook, angle and format** — rather than on a big account's existing audience. Keep that lens throughout the analysis: what in the post made people stop and like it? A like signals agreement, usefulness or enjoyment, not just exposure, so give weight to what the post delivers as well as to its hook.
 
 ## Requirements
 
@@ -50,7 +50,7 @@ https://x.com/search?q=<theme> since:<today minus 90 days, YYYY-MM-DD> min_faves
 
 3. On `DONE`, read the result with the **get page text** tool (the JavaScript tool's own return value is cut off at about 1,000 characters).
 
-The result holds the counts for the report, `top` (10 posts with full original text and numbers) and `others` (the next 10, numbers and the first 80 characters). Posts are ranked by `views ÷ author followers`.
+The result holds the counts for the report, `top` (10 posts with full original text and numbers) and `others` (the next 10, numbers and the first 80 characters). Posts are ranked by `likes ÷ author followers`.
 
 - Ads are excluded, as are posts under 10,000 views (below that the ratio is noise). If fewer than 10 posts qualify, the bar is lowered to 5,000 and then 1,000; `min_views_used` says which was used.
 - `reference_only: true` marks posts with under 5,000 views or an author with under 100 followers. Their ratio says little; they stay in the ranking but are reported as 参考値.
@@ -72,16 +72,16 @@ Video content cannot be read: judge from the text, thumbnail and length, and mar
 
 ### 4. Analyse each post
 
-For each post, consider why it got so many views relative to its author's followers, from these angles. Draw the evidence from the text, image and numbers; never fill gaps with guesses.
+For each post, consider why it got so many likes relative to its author's followers, from these angles. Draw the evidence from the text, image and numbers; never fill gaps with guesses.
 
 - **Hook (first one or two lines)**: what is visible before 「さらに表示」 — a strong claim, number, surprise, secret, pain point, punchline. Quote the actual wording briefly
 - **Angle**: breaking news, how-to, curated list, free alternative to something expensive, opinion, humour or relatable story
 - **Format**: length, line breaks, lists, thread, conversation form, image, video, quoted post
-- **What the numbers say**: many bookmarks → saved as reference; many reposts → worth passing on; many replies or quotes → debate (if quotes rival likes, open `<url>/quotes`: they may be the author quoting their own post again and again); views high but like rate low → carried by the algorithm, curiosity or controversy
+- **What the numbers say**: many bookmarks → saved as reference; many reposts → worth passing on; many replies or quotes → debate (if quotes rival likes, open `<url>/quotes`: they may be the author quoting their own post again and again); high like rate (`like_rate_pct`, likes ÷ views) → it lands with those who see it; low like rate → the likes come from wide exposure (algorithm, curiosity or controversy)
 - **Call to action**: "save this", "prompt in the first reply", follow or link
 - **External factors**: news and trends, timing, quoting a popular post or article
 
-Views do not mean a claim is true. If a post makes a dubious or unverified claim (leaks, "completely free", income claims, price forecasts), say it is unverified rather than repeating it as fact. For investment themes, state at the top of the report that it analyses posts and is not investment advice.
+Likes do not mean a claim is true. If a post makes a dubious or unverified claim (leaks, "completely free", income claims, price forecasts), say it is unverified rather than repeating it as fact. For investment themes, state at the top of the report that it analyses posts and is not investment advice.
 
 ### 5. Extract what the posts have in common
 
@@ -97,25 +97,25 @@ Write `x-research-<theme>.md` in Japanese (quote posts in their original languag
 - 調査日: YYYY-MM-DD
 - 対象: YYYY-MM-DD 以降のポスト（直近 90 日、リプライを除く）
 - 検索式: `<query>`
-- 候補: 収集 N 件 → 広告を除いた期間内 N 件 → 表示 <min_views_used> 回以上 N 件 → フォロワー比上位 10 件
-- 指標: 表示回数 ÷ 投稿者のフォロワー数
+- 候補: 収集 N 件 → 広告を除いた期間内 N 件 → 表示 <min_views_used> 回以上 N 件 → いいねのフォロワー比 上位 10 件
+- 指標: いいね数 ÷ 投稿者のフォロワー数
 
-## 1. フォロワー比 上位 10 件
+## 1. いいねのフォロワー比 上位 10 件
 
-| # | ポスト | 投稿者 | フォロワー | 表示 | 倍率 | いいね | リポスト | ブックマーク | 投稿日 | 形式 |
+| # | ポスト | 投稿者 | フォロワー | 表示 | いいね | いいね/フォロワー | リポスト | ブックマーク | 投稿日 | 形式 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | [冒頭 30 字程度…](URL) | @username | 1.2万 | 35.6万 | 29.7倍 | 1,234 | 56 | 789 | YYYY-MM-DD | 文章 / 画像 / 動画 / スレッド / 引用 |
+| 1 | [冒頭 30 字程度…](URL) | @username | 1.2万 | 35.6万 | 1,234 | 10.3% | 56 | 789 | YYYY-MM-DD | 文章 / 画像 / 動画 / スレッド / 引用 |
 
 ## 2. 各ポストの考察
 
 ### 1. [冒頭 30 字程度…](URL)
 - **概要**: ポストの内容を 1〜3 文で
-- **伸びた理由**:
+- **いいねが多い理由**:
   - 冒頭の掴み: 「…」(引用) …
   - 切り口・形式: …
   - 数字から読めること: …
   - （他に効いている観点があれば）
-- **ひとことで**: このポストが伸びた一番の理由
+- **ひとことで**: このポストにいいねが集まった一番の理由
 
 ## 3. 共通点
 
@@ -130,14 +130,14 @@ Write `x-research-<theme>.md` in Japanese (quote posts in their original languag
 | 特徴 | 具体例 | 該当ポスト | 件数 |
 |---|---|---|---|
 
-## 4. まとめ：このテーマで伸びるポストの傾向
+## 4. まとめ：このテーマでいいねを集めるポストの傾向
 - 3〜5 項目。これからこのテーマで投稿する人が使える示唆として書く
 
 ## 調査メモ
 - 表示回数の下限を下げた場合はその旨、参考値の件数、差し替えた無関係なポスト、中身を確認できない動画、真偽を確認していない主張などの注記
 ```
 
-- Format numbers for readability (12,345 → 1.2万; ratio to one decimal place). Convert `posted` (UTC) to the user's local date.
+- Format numbers for readability (12,345 → 1.2万; `ratio` as a percentage to one decimal place, e.g. 0.1028 → 10.3%). Convert `posted` (UTC) to the user's local date.
 - Put `※参考値` after the ratio of `reference_only` posts. If three or more of the top 10 are 参考値, say in 4. まとめ that the ranking is weak evidence for this theme.
 - Keep 「共通して語られている内容」 and 「見せ方の特徴」 separate. The former answers what the user most wants to know: what the posts have in common in what they say.
 - Quote only a line or two from each post; summarise the rest in your own words.
