@@ -82,7 +82,7 @@ For each remaining company, fetch:
 - the latest quarterly 決算短信 and 決算説明資料
 - the current 中期経営計画, and the previous plan's results
 
-Look on the company's IR site first. If the files are hard to find there, `https://irbank.net/<code>/ir` lists the disclosures filed with the stock exchange, and the PDF is at `https://f.irbank.net/pdf/<YYYYMMDD>/<18-digit ID>.pdf`. That is a copy of the company's own filing: cite it by document title and publication date and give the URL you read.
+Look on the company's IR site first. If the files are hard to find there, `https://irbank.net/<code>/ir` lists the disclosures filed with the stock exchange. Open a filing's page, `https://irbank.net/<code>/<18-digit ID>`, and take the PDF link from it (`https://f.irbank.net/pdf/<YYYYMMDD>/<ID>.pdf`). Do not build that URL from the ID: the date folder is often a day or more later than the date inside the ID, and a guessed URL returns "Access Denied". That is a copy of the company's own filing: cite it by document title and publication date and give the URL you read.
 
 Fetching a PDF often returns only compressed data. Extract the text from the saved file with `pdftotext -layout -enc UTF-8 <file> -`. Table columns can shift in extracted text, so check figures against each other (year-on-year rates, EPS × shares, the next year's document). Some PDFs have unreadable Japanese but readable digits.
 
