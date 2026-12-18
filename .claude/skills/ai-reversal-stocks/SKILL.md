@@ -34,7 +34,7 @@ All optional. Defaults: three to five companies, market cap ¥10 billion or more
 
    Many companies report a middle kind: their **old work delivered with AI** (SHIFT calls it "With AI"; others say AI-enabled or AI-assisted services). It counts as AI revenue when the filings show it brings something the old work did not — a higher price or margin, larger contracts, or work that did not exist before (such as rebuilding old systems with AI). Without that, it may be the same revenue under a new label. Either way, report it separately from **AI-native** revenue (new products that exist only because of AI), because the two carry different risks: AI-enhanced work can be pushed down in price by customers who expect AI to make it cheaper, while AI-native revenue is new demand but usually still small.
 3. **The growth is real.** In the latest full year and the latest quarter, sales and operating profit both rose, with no help from special gains, exchange rates or orders pulled forward. If acquisitions were consolidated for the first time, take their sales out (from the segment note or the company's organic figure) and check that the rest still grew; give that organic rate as 「計算値」.
-4. **The market has not caught up.** The price and valuation still look like the old story: well below the high, PER below the company's own range or the market, or a PER low for its profit growth.
+4. **The market has not caught up.** The valuation still looks like the old story. The test is in step 2; in short, the PER must be no higher than the company's own usual range, and either clearly below it (or low for its profit growth), or the price still below its high from before the AI fear.
 
 ## Steps
 
@@ -59,7 +59,15 @@ python <this-skill-dir>/scripts/fetch.py per --price 1217.5 --eps 52.16 --past 1
 
 These are market data, not company claims: mark them 「二次情報」 with the source and date, and mark PERs you computed 「計算値」. Then find at least one dated example of the AI-loser story — an analyst comment, an article, a sell-off on an AI announcement, or the company itself answering the concern in its Q&A.
 
-Drop a candidate when the price is at or near its high and the PER is at or above its own usual range. Keep it for the next step when the price is still well below its earlier high, or the PER is well below its own range. Note the dropped ones and why: in the report, they show where the rotation has already happened.
+Decide with the PER first, then the price:
+
+- **Keep** when the PER is clearly below the company's own usual range, or low for its expected profit growth (PER ÷ profit growth % well under 1).
+- **Keep** when the PER is within its usual range (not above it) and the price is still below its high from **before** the AI fear — the high the stock had before it was sold as an AI loser.
+- **Drop** in every other case, in particular when the PER is at or above its usual range. Two patterns end up here, and the report treats them differently:
+  - *Already re-rated*: the price is at or near its high. The market has bought the story.
+  - *Re-rated, then hesitating*: the stock spiked on AI results and then fell back, but still trades above its pre-fear high at a normal PER. A fall from the spike looks like a bargain but is not "still sold on the old image": the market has priced the AI story once and is waiting for proof. List it as one to watch, with the figure that would settle it (for example, AI ARR in the next results).
+
+Note the dropped ones and why: in the report, they show where the rotation has already happened and where it may come next.
 
 ### 3. Read the filings
 
@@ -80,6 +88,10 @@ Fetch:
 - the 有価証券報告書 segment note, if segments need explaining
 
 **Take the headline figures from the 決算短信's first page**: sales, operating profit, ordinary profit, net profit and their year-on-year rates, laid out the same way by every company. In a 決算説明資料, extracted text often shifts table columns, and a growth rate printed next to one figure may belong to another; in one run, a deck's "+36.1%" next to operating profit was in fact the net-profit growth, and the 決算短信 showed +30.5%. Use the deck for what only it has (AI revenue, KPIs, quarterly splits), and check any figure there against something else: a total, a year-on-year rate you compute, or the 決算短信.
+
+The same shifting happens in the 決算短信's own tables after the first page: the income statement, segment table and cash-flow statement. Labels and figures often land on different lines, and the two years' columns interleave; in one run, last year's ordinary profit sat on the line labelled 「特別利益合計」. Before using a figure from those tables, check that it fits: sales − cost of sales = gross profit, segments add up to the total, operating profit matches the first page. Prefer the text sections (「経営成績の概況」, segment commentary), which state figures in sentences. If a figure does not fit, write 「未確認」 rather than the figure.
+
+If the extracted text of a document is almost empty, or has the slide titles but none of the figures, the pages are probably images. Read the PDF with a tool that shows its pages as images (for example, a file reader that renders PDF pages), and read the figures from the pages. If you cannot do that, say in the report that the document could not be read, rather than "no AI revenue found": absence in unreadable text is not absence in the document.
 
 | Question | Where to look |
 |---|---|
@@ -131,7 +143,7 @@ Write in plain Japanese for an individual investor, in the voice of an experienc
 - 株価の参照日:
 
 ## 選び方と、外した会社
-（候補の数、外した会社とその理由。「株価がすでに見直された」で外した会社は、AIの数字と株価の戻り方を添えて書く——資金の移動がすでに起きた例として読者に役立つ。「AIの話はあるが売上の数字がない」で外した会社は、次の決算で注目すべきかも添える）
+（候補の数、外した会社とその理由。「株価がすでに見直された」で外した会社は、AIの数字と株価の戻り方を添えて書く——資金の移動がすでに起きた例として読者に役立つ。「一度見直されたあと迷っている」会社は、評価を決める次の数字（例：AIのARR）を添えて「注目先」として書く。「AIの話はあるが売上の数字がない」で外した会社は、次の決算で注目すべきかも添える）
 
 ## 確認できなかったこと
 ```
