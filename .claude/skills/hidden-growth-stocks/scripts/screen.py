@@ -16,7 +16,9 @@
       to rank by it.
 
   screen.py list   <code> [--all]
-      List the company's results filings on irbank.net: document ID, title.
+      List the company's results filings on irbank.net, plus disclosures
+      that are warning signs (delays, withdrawn plans, special gains or
+      losses, share offerings, investigations, corrections): ID and title.
 
   screen.py pdf    <code> <id> <outdir> [--name NAME]
       Download one filing as a PDF and, if pdftotext is installed, its text.
@@ -30,6 +32,14 @@
 
   screen.py per    --price 3120 --eps 175.4 [--past PRICE:EPS ...]
       PER now and for past (price, EPS) pairs: the company's own range.
+
+  screen.py results <code> [--years 6]
+      Year-by-year sales, operating profit, ordinary profit, net profit, EPS
+      and operating margin, then dividend per share, payout ratio and
+      buybacks, from irbank.net (compiled from the company's filings; per-
+      share figures are adjusted for splits). Also prints irbank's current
+      PER and the company's PER range since 2010. Rows marked 予 are the
+      company's forecast, not a completed year.
 """
 import argparse
 import html
@@ -87,8 +97,11 @@ def ratio(a):
         peak = max(earlier)
         years = len(a.op) - 1 - a.op.index(peak)
         print("WARNING: the three-year base is below an earlier peak; part of the growth is recovery.")
-        print("from peak: " + describe(a.per, peak, a.op[-1], years))
-        print("Rank this company by the from-peak ratio.")
+        if a.op.index(peak) == 0:
+            print("The peak is the first year given: rank this company by the whole-period ratio above.")
+        else:
+            print("from peak: " + describe(a.per, peak, a.op[-1], years))
+            print("Rank this company by the from-peak ratio.")
     falls = [i for i in range(len(a.op) - 3, len(a.op)) if a.op[i] <= a.op[i - 1]]
     if falls:
         print("WARNING: operating profit did not rise in every one of the last three years.")
@@ -102,10 +115,12 @@ def get(url):
 
 def cmd_list(a):
     page = get(f"https://irbank.net/{a.code}/ir").decode("utf-8", "replace")
-    keys = ("決算", "業績", "中期経営計画", "中計")
+    # Results filings, plus warning signs worth reading first.
+    keys = ("決算", "業績", "中期経営計画", "中計", "延期", "取り下げ", "特別利益", "特別損失",
+            "売出", "調査", "不適切", "訂正", "減損")
     for doc_id, title in re.findall(rf'href="/{a.code}/(\d{{18}})"[^>]*>([^<]{{4,120}})<', page):
         title = html.unescape(title).strip()
-        if a.all or (any(k in title for k in keys) and "訂正" not in title):
+        if a.all or any(k in title for k in keys):
             print(doc_id, title)
 
 
@@ -172,6 +187,73 @@ def cmd_per(a):
         print(f"past: {price} / {eps} = PER {price / eps:.1f}")
 
 
+YEAR = re.compile(r"20\d\d/\d\d")
+
+
+def table_after(toks, first_header):
+    """Find the irbank table whose header row starts with 年度, first_header.
+    Return (headers, rows); each row is (year, {header: value})."""
+    for i in range(len(toks) - 1):
+        if toks[i] == "年度" and toks[i + 1] == first_header:
+            break
+    else:
+        return [], []
+    j = i + 1
+    headers = []
+    while j < len(toks) and not YEAR.fullmatch(toks[j]):
+        headers.append(toks[j])
+        j += 1
+    rows = []
+    while j < len(toks) and YEAR.fullmatch(toks[j]):
+        year = toks[j]
+        j += 1
+        vals = []
+        while j < len(toks) and not YEAR.fullmatch(toks[j]) and len(vals) < len(headers) + 2:
+            vals.append(toks[j])
+            j += 1
+        if vals and vals[0] == "予":
+            year += " 予"
+            vals = vals[1:]
+        vals = [v for v in vals if v != "*"]  # irbank's footnote marks
+        rows.append((year, dict(zip(headers, vals))))
+        if len(vals) > len(headers):  # ran past the end of the table
+            break
+    return headers, rows
+
+
+def cmd_results(a):
+    page = get(f"https://irbank.net/{a.code}/results").decode("utf-8", "replace")
+    t = re.sub(r"<script.*?</script>|<style.*?</style>", "", page, flags=re.S)
+    t = html.unescape(re.sub(r"<[^>]+>", "|", t))
+    toks = [x.strip() for x in t.split("|") if x.strip()]
+    flat = "|".join(toks)
+    m = re.search(r"\|PER\|(?:予\|)?([^|]+倍)\|2010年以降\|([^|]+倍)", flat)
+    if m:
+        print(f"PER now {m.group(1)}; range since 2010: {m.group(2)} (irbank)")
+    _, perf = table_after(toks, "売上")
+    if not perf:
+        _, perf = table_after(toks, "売上高")
+    if not perf:
+        sys.exit("No results table found (the page layout may have changed).")
+    cols = [("sales", ("売上", "売上高", "営業収益")), ("op", ("営利", "営業利益")),
+            ("ordinary", ("経常", "経常利益", "税引前")), ("net", ("当期利益", "純利益")),
+            ("EPS", ("EPS",)), ("op margin%", ("営利率",))]
+    print("\n" + f"{'year':<10}" + "".join(f"{n:<11}" for n, _ in cols))
+    for year, d in perf[-a.years:]:
+        vals = [next((d[k] for k in keys if k in d), "-") for _, keys in cols]
+        print(f"{year:<10}" + "".join(f"{v:<11}" for v in vals))
+    _, divs = table_after(toks, "一株配当")
+    if divs:
+        cols = [("DPS", ("一株配当",)), ("payout%", ("配当性向",)), ("buyback", ("自社株買い",)),
+                ("total return", ("総還元額",))]
+        print("\n" + f"{'year':<10}" + "".join(f"{n:<13}" for n, _ in cols))
+        for year, d in divs[-a.years:]:
+            vals = [next((d[k] for k in keys if k in d), "-") for _, keys in cols]
+            print(f"{year:<10}" + "".join(f"{v:<13}" for v in vals))
+    else:
+        print("\nNo dividend table found.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -188,9 +270,11 @@ def main():
     s = sub.add_parser("prices"); s.add_argument("code"); s.add_argument("--months", type=int, default=30)
     s = sub.add_parser("per"); s.add_argument("--price", type=float, required=True)
     s.add_argument("--eps", type=float, required=True); s.add_argument("--past", nargs="*")
+    s = sub.add_parser("results"); s.add_argument("code"); s.add_argument("--years", type=int, default=6)
     a = parser.parse_args()
-    if a.command in ("list", "pdf", "prices", "per"):
-        {"list": cmd_list, "pdf": cmd_pdf, "prices": cmd_prices, "per": cmd_per}[a.command](a)
+    commands = {"list": cmd_list, "pdf": cmd_pdf, "prices": cmd_prices, "per": cmd_per, "results": cmd_results}
+    if a.command in commands:
+        commands[a.command](a)
         return
     if a.command == "url":
         for name in ("cap", "sales", "op", "margin", "per", "forecast"):
