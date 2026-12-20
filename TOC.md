@@ -1,0 +1,22 @@
+# Table of Contents
+
+- English
+	- dictionary — 英和・和英辞書／類語辞典（意味・類義語・対義語・コロケーション・語源）
+	- translator — 日本語⇔英語の翻訳
+- Finance
+	- ai-reversal-stocks — 「AIに仕事を奪われる」と売られたが、実はAIを追い風に成長している日本株を3〜5社発掘
+	- hidden-growth-stocks — 着実に成長しているのに見過ごされている日本株（時価総額500億円以上）を約5社発掘
+	- oversold-quality-stocks — 高ROE・高利益率・割安なのに株価が安値圏に沈んでいる優良日本株を3〜5社発掘
+- Job
+	- backcast-roadmap — ゴールと期限から逆算したロードマップと、初週の具体的なToDoを作成
+	- prep-doc-writer — メモからPREP法で社内文書（報告書・社内メール・企画書など）を作成
+	- socratic-dialogue — ソクラテス式の問いかけで、課題への答えを自分で見つける手助け
+- Research
+	- news-digest — OPMLのRSSフィードから直近7日のテーマ関連記事を集め、週間ニュースダイジェストを作成
+	- md-research — Mediumでテーマの人気記事（拍手数／フォロワー比が高い10本）を分析してレポート化
+	- x-research — X（Twitter）でテーマのバズ投稿（いいね／フォロワー比が高い10件）を分析してレポート化
+	- yt-research — YouTubeでテーマの人気動画（高評価／登録者比が高い10本）を字幕から分析してレポート化
+- Tech
+	- tech-explainer — 技術・ツール・概念を構造化されたフォーマットで解説
+	- wiki-history-checker — Wikipedia記事の年表・歴史セクションから抜けている出来事を調べて提案
+	- wiki-text-fetcher — Wikipedia（MediaWiki）ページのURLから生のウィキテキストを取得
