@@ -2,7 +2,7 @@
 name: hidden-growth-stocks
 description: Act as a veteran individual-investor mentor and find about five Japanese listed companies (market cap ¥50 billion or more by default) that grow steadily but are still overlooked, then write a Japanese Markdown report `hidden-growth-stocks-<date>.md` with each company's share-price story, the figures behind it taken from primary sources (決算短信, 決算説明資料, 有価証券報告書, 中期経営計画), why it is not popular yet, and what would break the story. Use whenever the user wants to discover Japanese stocks by fundamentals rather than by theme — e.g. "地味だけど成長している会社を探して", "まだ注目されていない割安成長株を教えて", "株価が上がるストーリーが描ける銘柄を探して", "ストック型ビジネスで増配している会社を5社", "一次情報を根拠に銘柄を発掘して", "ニッチトップの割安株を探して", "隠れた成長株", "find overlooked Japanese growth stocks" — even if they don't mention PER or 中期経営計画. Not for looking up a single share price or for day-trading signals.
 version: 1.0.0
-argument-hint: [条件]
+disable-model-invocation: true
 ---
 
 # hidden-growth-stocks — steady growers the market has not noticed

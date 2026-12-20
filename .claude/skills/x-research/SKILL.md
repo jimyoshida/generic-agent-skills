@@ -3,6 +3,7 @@ name: x-research
 description: Takes a theme, uses a browser (Claude in Chrome) to search X (Twitter) for posts on it from the last 90 days, picks the 10 with the highest likes-to-followers ratio (posts that "punched above their account's weight"), reads each post with its thread, and writes a Japanese Markdown report `x-research-<theme>.md` analysing why each one drew so many likes and summarising, in a table, what the posts have in common. Use whenever the user wants to research what makes X posts on a topic succeed — e.g. "Xで〇〇のバズってるポストを分析して", "〇〇についてXで伸びてる投稿を調べて", "フォロワーに対していいねが多いポストを調べて", "伸びてるツイートの共通点をまとめて", "Xリサーチ 〇〇", "Twitterで〇〇をリサーチして", "research viral X posts / tweets about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention likes or the ratio explicitly.
 version: 1.0.0
 argument-hint: <theme>
+disable-model-invocation: true
 ---
 
 # x-research — X posts that outperform their account's following

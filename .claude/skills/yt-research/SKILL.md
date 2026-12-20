@@ -3,6 +3,7 @@ name: yt-research
 description: Takes a theme, uses yt-dlp to find YouTube videos on it posted within the last six months, picks the 10 with the highest likes-to-subscribers ratio (videos that "punched above their channel's weight"), reads their transcripts, and writes a Japanese Markdown report `yt-research-<theme>.md` analysing why each one got so many likes and summarising, in a table, what the videos have in common. Use whenever the user wants to research what makes YouTube videos on a topic succeed — e.g. "〇〇の動画で伸びてるものを分析して", "登録者に対して高評価が多い動画を調べて", "バズってるYouTube動画の共通点をまとめて", "YouTubeリサーチ 〇〇", "yt-dlpで動画を調べて文字起こしから考察して", "research viral YouTube videos about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention yt-dlp or the ratio explicitly.
 version: 1.0.0
 argument-hint: <theme>
+disable-model-invocation: true
 ---
 
 # yt-research — YouTube videos that outperform their channel size

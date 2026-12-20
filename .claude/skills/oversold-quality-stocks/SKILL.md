@@ -2,7 +2,7 @@
 name: oversold-quality-stocks
 description: Act as a veteran investor mentor and find three to five Japanese listed companies (market cap ¥50 billion+) with strong numbers — ROE 12%+, operating margin 8%+, equity ratio 40%+, PER 25 or less — whose price sits near its year-to-date low or far below its high, then prove from primary sources (決算短信, 決算説明資料, 有価証券報告書, 中期経営計画) that sales and operating profit grew three years or more without one-time help, that past plans were met, and that PER ÷ growth is low; writes a Japanese report `oversold-quality-stocks-<date>.md` with why each was sold, the figures, the risks, sources and dates, plus near-misses. Use whenever the user wants good Japanese stocks the market is selling now — e.g. "業績はいいのに株価が割安に放置されている会社を探して", "年初来安値近辺の優良株", "売られすぎの好業績株", "ROE12%以上でPER25倍以下の安値圏銘柄", "数字が本物か見抜いて割安株を選んで", "PEGで割安な日本株" — even without every threshold. Not for a single share price or trading signals.
 version: 1.0.0
-argument-hint: [条件]
+disable-model-invocation: true
 ---
 
 # oversold-quality-stocks — good companies the market is selling now

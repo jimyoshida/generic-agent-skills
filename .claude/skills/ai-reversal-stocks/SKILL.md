@@ -2,7 +2,7 @@
 name: ai-reversal-stocks
 description: Act as a veteran individual-investor mentor who reads sector rotation and find three to five Japanese listed companies in businesses the market sold as "AI will take their jobs" (legal, staffing/HR, 士業 services, media, consulting, BPO and similar) that are in fact turning AI into new demand and revenue, with growth confirmed in primary sources (決算短信, 決算説明資料, 有価証券報告書, 中期経営計画) while the share price still reflects the old fear; writes a Japanese Markdown report `ai-reversal-stocks-<date>.md` covering, for each company, why it was sold, the AI revenue figures with sources, why the market has not caught up (price position, PER), what would prove the view wrong, and the documents and price dates checked. Use whenever the user wants stocks that are AI beneficiaries on the service/user side rather than AI hardware — e.g. "AIに仕事を奪われると売られた銘柄で、実はAIで伸びている会社を探して", "AIの恩恵が半導体からサービス側に移る銘柄", "AI敗者と思われているけど実は勝者の会社", "人材・士業・メディアでAIを取り込んで売上が伸びている会社", "AIで見直される出遅れ株", "ゲームチェンジ AI 資金の流れ 次のセクター", "find Japanese AI-loser stocks that are actually AI winners" — even if they don't mention PER or 決算短信. Not for semiconductor, data-centre or other AI-infrastructure stocks, nor for looking up a single share price.
 version: 1.0.0
-argument-hint: [条件]
+disable-model-invocation: true
 ---
 
 # ai-reversal-stocks — the "AI losers" that are becoming AI winners

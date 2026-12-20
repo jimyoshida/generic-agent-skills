@@ -3,6 +3,7 @@ name: md-research
 description: Takes a theme, uses a browser (Claude in Chrome) to search Medium for articles on it published within the last six months, picks the 10 with the highest claps-to-author-followers ratio (articles that "punched above their author's weight"), reads their full text, and writes a Japanese Markdown report `md-research-<theme>.md` analysing why each one drew so many claps and summarising, in a table, what the articles have in common. Use whenever the user wants to research what makes Medium articles on a topic succeed — e.g. "Mediumで〇〇の記事を調べて", "〇〇についてMediumで伸びてる記事を分析して", "フォロワーに対して拍手が多い記事を調べて", "Mediumの人気記事の共通点をまとめて", "Mediumリサーチ 〇〇", "research popular Medium articles about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention claps or the ratio explicitly.
 version: 1.0.0
 argument-hint: <theme>
+disable-model-invocation: true
 ---
 
 # md-research — Medium articles that outperform their author's following
