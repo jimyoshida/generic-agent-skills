@@ -141,8 +141,8 @@ python <this-skill-dir>/scripts/screen.py pdf <code> <ID> <download-dir> --name 
 
 **Take the headline figures from the 決算短信's first page**: sales, operating profit, ordinary profit, net profit, EPS, dividends and their year-on-year rates, laid out the same way by every company. Extracted text shifts table columns, and a figure can land next to the wrong label:
 
-- In a 決算説明資料, a growth rate printed beside one figure may belong to another (in one run, a deck's "+36.1%" beside operating profit was the net-profit growth; the 決算短信 said +30.5%).
-- The 決算短信's own tables after the first page — income statement, segment table, cash flows — interleave the two years' columns, so labels and figures drift apart (in one run, last year's ordinary profit sat on the line labelled 「特別利益合計」).
+- In a 決算説明資料, a growth rate printed beside one figure may belong to another (net-profit growth beside operating profit, for example).
+- The 決算短信's own tables after the first page — income statement, segment table, cash flows — interleave the two years' columns, so labels and figures drift apart.
 
 Before using any figure from those places, check that it fits: sales − cost of sales = gross profit, segments add up to the total, operating profit matches the first page, EPS × shares ≈ net profit. Prefer the text sections (「経営成績の概況」, segment commentary), which state figures in sentences. If a figure does not fit, write 「未確認」 rather than the figure.
 

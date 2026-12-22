@@ -12,11 +12,6 @@ MediaWiki markup source) and return it to the user.
 
 Input URL: `$ARGUMENTS`
 
-## What "MediaWiki source" means
-
-The rendered HTML page at `https://en.wikipedia.org/wiki/Foo` is generated from
-raw markup called **wikitext**. This skill retrieves that wikitext, not the HTML.
-
 ## Steps
 
 1. **Identify the URL.** Use `$ARGUMENTS` if provided; otherwise use the URL the
@@ -29,10 +24,8 @@ raw markup called **wikitext**. This skill retrieves that wikitext, not the HTML
    python3 "<this-skill-dir>/scripts/get_wikitext.py" "<URL>"
    ```
 
-   `<this-skill-dir>` is the folder this SKILL.md lives in. Depending on how the
-   skill was installed it resolves to one of:
-   `~/.claude/skills/wikitext-fetcher`, `~/.copilot/skills/wikitext-fetcher`, or
-   `~/.agents/skills/wikitext-fetcher`.
+   `<this-skill-dir>` is the folder this SKILL.md lives in. The skill is installed
+   to several locations, so don't assume a fixed path.
 
    If `python3` is unavailable, use `python`. The script:
    - Parses the wiki host (e.g. `en.wikipedia.org`, `ja.wikipedia.org`,
@@ -43,7 +36,7 @@ raw markup called **wikitext**. This skill retrieves that wikitext, not the HTML
    - Follows redirects and prints the raw wikitext (UTF-8) to stdout.
    - Fetches via `curl` (primary), which validates against the OS trust store —
      reliable even where Python's own CA bundle is missing/expired. It falls back
-     to Python's `urllib` only if `curl` is not on PATH. No setup needed.
+     to Python's `urllib` if `curl` is missing or fails. No setup needed.
 
 3. **Save the result to a file in the current working directory** (the project /
    repo root the user is working in — **not** a temp or scratchpad directory).
@@ -56,7 +49,8 @@ raw markup called **wikitext**. This skill retrieves that wikitext, not the HTML
    ```
 
    Then tell the user the saved path and show a short excerpt. If the script exits
-   non-zero, report the error instead of writing an empty file.
+   non-zero, report the error and delete the empty file that the redirect leaves
+   behind.
 
 ## Manual fallback (no Python at all)
 

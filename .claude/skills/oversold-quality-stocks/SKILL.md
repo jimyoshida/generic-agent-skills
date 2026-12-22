@@ -99,8 +99,8 @@ Look on the company's IR site first, or use irbank.net, which keeps copies of th
 
 **Take the headline figures from the 決算短信's first page** (if the copy you downloaded lacks the summary page, get another copy from the company's IR site or TDnet before falling back to irbank's figures): sales, operating profit, ordinary profit, net profit, EPS, ROE (自己資本当期純利益率), equity ratio (自己資本比率) and their year-on-year rates, laid out the same way by every company. irbank's year-by-year table is compiled from the filings and is useful for the trend, but cite it as 二次情報 and take the figures you report from the 決算短信. Extracted text shifts table columns and a figure can land next to the wrong label:
 
-- In a 決算説明資料, a growth rate printed beside one figure may belong to another (in one run, a deck's "+36.1%" beside operating profit was the net-profit growth; the 決算短信 said +30.5%).
-- The 決算短信's tables after the first page interleave the two years' columns (in one run, last year's ordinary profit sat on the line labelled 「特別利益合計」).
+- In a 決算説明資料, a growth rate printed beside one figure may belong to another (net-profit growth beside operating profit, for example).
+- The 決算短信's tables after the first page interleave the two years' columns, so a figure can sit on the wrong line.
 
 Before using any figure from those places, check that it fits: sales − cost of sales = gross profit, segments add up to the total, operating profit matches the first page. Prefer the text sections (「経営成績の概況」, segment commentary), which state figures in sentences. If a figure does not fit, write 「未確認」.
 

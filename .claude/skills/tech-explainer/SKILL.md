@@ -5,11 +5,7 @@ description: Explain a technology, technique, tool, platform, or concept using a
 
 # Tech Explainer
 
-Explain a given technology, technique, tool, platform, or concept using the structured format below. Use the context7 MCP tools to fetch up-to-date documentation when available. Write clearly and concisely in Japanese.
-
-## Trigger
-
-When the user asks to explain, describe, or break down a specific technology, technique, tool, platform, or concept using this structured format. Keywords include "explain", "explainer", "tech overview", "describe tool", "what is".
+Explain a given technology, technique, tool, platform, or concept using the structured format below. Use the context7 MCP tools to fetch up-to-date documentation when available. Write in Japanese.
 
 ## Instructions
 
@@ -51,6 +47,6 @@ Provide code examples used in the story above. Keep them minimal, runnable, and 
 
 - Fetch current documentation via context7 when the topic is a library, framework, or tool.
 - Keep each section focused and concise — prefer bullet points or short paragraphs.
-- Use accurate, up-to-date information. If uncertain about details, state so explicitly.
+- If uncertain about details, state so explicitly.
 - Adapt the depth of each section to the complexity of the topic.
 - The Code section may be omitted if the topic is purely conceptual (e.g., a design principle or methodology).

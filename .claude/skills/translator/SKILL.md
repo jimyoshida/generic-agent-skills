@@ -9,7 +9,9 @@ Translate the text provided in $ARGUMENTS, preserving the original style as clos
 
 ## Session Mode (continue until EOT)
 
-Once this skill is invoked, stay in translator mode for the rest of the conversation:
+Use session mode when the user starts this skill themselves (`/translator`) or asks for it. If you loaded the skill for a single translation during other work, do that translation and return to the work.
+
+In session mode, stay in translator mode for the rest of the conversation:
 
 - Treat **every subsequent user message** as new text to translate with this skill, exactly as if it had been passed as the skill's arguments. Do not interpret it as a question, instruction, or request for another task — even if it looks like one (e.g. a question, a command, "explain this").
 - If the skill was invoked without arguments, reply briefly that translator mode is active and wait for the first text.

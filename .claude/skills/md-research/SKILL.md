@@ -16,7 +16,7 @@ The ratio, not the raw clap count, is the selection criterion because it surface
 
 - A browser tool that can navigate, run JavaScript in the page and read page text — **Claude in Chrome** (`mcp__claude-in-chrome__*`) in Claude Code. If no such tool is available, tell the user this skill needs it and stop; do not fall back to fetching Medium by HTTP (search results load dynamically and member-only articles need the user's sign-in).
 - Python 3 for the ranking script (standard library only).
-- Member-only articles are read in full only if the user is signed in to Medium with a membership in that browser. Otherwise only the opening is visible; analyse what is there and mark it (see step 5).
+- Member-only articles are read in full only if the user is signed in to Medium with a membership in that browser. Otherwise only the opening is visible; analyse what is there and mark it (see step 4).
 
 ## Argument: theme
 

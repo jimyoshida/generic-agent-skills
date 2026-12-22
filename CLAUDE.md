@@ -53,14 +53,18 @@ discovery. Convention observed across existing skills:
   the skill, since that string is what the assistant matches on.
 - Many skills produce Japanese output; their descriptions mix Japanese and English
   trigger phrases (and often an input marker such as `【テーマ】` the user can pass).
-- Optional: `version`, `allowed-tools` (restrict tool access), `argument-hint`
-  (e.g. `<theme>`, for skills that take an argument).
+- Optional: `version`, `allowed-tools` (tools Claude Code may use without asking while the
+  skill is active; it does not block others), `argument-hint` (e.g. `<theme>`, for skills
+  that take an argument), `disable-model-invocation: true` (Claude Code runs the skill only
+  when the user types its command; used by the stock and research skills).
 
 Bundled helper scripts go in the skill's own `scripts/` directory. Reference them
 **relative to the skill directory** (e.g. `<this-skill-dir>/scripts/foo.py`), not
 via a hardcoded `~/.claude/...` path — the same source installs to several different
 locations, so a hardcoded scope path breaks under Copilot/Codex/Antigravity targets.
-Existing helper scripts are Python using only the standard library (nothing to install).
+Existing helper scripts are Python using only the standard library, or JavaScript run in
+the browser page (`md-research`, `x-research`). `yt-research` also needs the external
+`yt-dlp` command.
 
 Commit history uses one commit per new skill, titled `Add <name> skill`.
 

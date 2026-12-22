@@ -9,7 +9,9 @@ Look up the word or phrase provided in $ARGUMENTS and respond as a dictionary/th
 
 ## Session Mode (continue until EOD)
 
-Once this skill is invoked, stay in dictionary mode for the rest of the conversation:
+Use session mode when the user starts this skill themselves (`/dictionary`) or asks for it. If you loaded the skill for a single lookup during other work, answer that lookup and return to the work.
+
+In session mode, stay in dictionary mode for the rest of the conversation:
 
 - Treat **every subsequent user message** as a new word/phrase to look up with this skill, exactly as if it had been passed as the skill's arguments. Do not interpret it as a question, instruction, or request for another task — even if it looks like one (e.g. "translate", "explain", a full sentence).
 - If the skill was invoked without arguments, reply briefly that dictionary mode is active and wait for the first word.

@@ -17,7 +17,7 @@ Collect the articles from the past 7 days (168 hours) from the RSS feeds in an O
 
 ## Paths
 
-- Skill directory: the directory that contains this SKILL.md (referred to below as `<this-skill-dir>`). The same source is installed to several locations (`~/.claude/skills`, `~/.copilot/skills`, `~/.agents/skills`), so always resolve the bundled scripts relative to this directory, never through a fixed path.
+- Skill directory: the directory that contains this SKILL.md (referred to below as `<this-skill-dir>`). The same source is installed to several locations, so always resolve the bundled scripts relative to this directory, never through a fixed path.
 - OPML: `~/Documents/my.opml` (`%USERPROFILE%\Documents\my.opml` on Windows)
   - If it is missing, do not substitute another file; ask the user where it is.
 - Output: `news-digest-<theme>.md` in the current working directory. Overwrite an existing file.
