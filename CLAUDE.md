@@ -13,22 +13,21 @@ run from this repo.
 
 ## Install pipeline
 
-`Install-Skill.ps1` (PowerShell 7+) copies every skill directory from
-`.claude/skills/` into user-level scopes. A "skill" is any immediate subdirectory
-of `.claude/skills/` that contains a `SKILL.md`. Targets:
+Claude Code installs the skills as plugins (see below). `Install-Skill.ps1` (PowerShell 7+)
+copies every skill directory from `.claude/skills/` into the user-level scopes of the other
+assistants. A "skill" is any immediate subdirectory of `.claude/skills/` that contains a
+`SKILL.md`. Targets:
 
-- Claude Code → `~/.claude/skills`
-- GitHub Copilot → `~/.copilot/skills` **and** `~/.agents/skills`
-- Codex CLI → `~/.agents/skills` (same dir as Copilot's shared target; the
-  installers de-duplicate it so it is copied once)
+- Codex CLI → `~/.agents/skills`
 - Google Antigravity → `~/.gemini/config/skills` (global scope shared by the
   Antigravity App, IDE, and CLI)
+
+Claude Code and GitHub Copilot are not installer targets. GitHub Copilot is unsupported for now.
 
 `install-skill.sh` is the bash equivalent (`--target`, `--skip-existing`, `--dry-run`).
 
 ```powershell
 ./Install-Skill.ps1                       # install to all targets (default)
-./Install-Skill.ps1 -Target ClaudeCode    # Claude Code only
 ./Install-Skill.ps1 -Target Codex         # Codex CLI only
 ./Install-Skill.ps1 -Target Antigravity   # Google Antigravity only
 ./Install-Skill.ps1 -SkipExisting         # keep existing (default is overwrite)
@@ -48,7 +47,7 @@ several places: each script's header comment, its target-selection logic, and
 `.claude-plugin/marketplace.json` publishes each category in `TOC.md` as a Claude Code
 plugin (`english`, `finance`, `job`, `research`, `tech`). The entries use `source: "./"`
 with `strict: false` and list their skills as paths into `.claude/skills/`, so skills are
-not moved or duplicated and the installers are unaffected. A new or removed skill must be
+not moved or duplicated and the installers read the same source. A new or removed skill must be
 updated in `TOC.md` and in its plugin's `skills` list. Check with `claude plugin validate .`.
 
 ## Authoring a skill
@@ -69,7 +68,7 @@ discovery. Convention observed across existing skills:
 Bundled helper scripts go in the skill's own `scripts/` directory. Reference them
 **relative to the skill directory** (e.g. `<this-skill-dir>/scripts/foo.py`), not
 via a hardcoded `~/.claude/...` path — the same source installs to several different
-locations, so a hardcoded scope path breaks under Copilot/Codex/Antigravity targets.
+locations, so a hardcoded scope path breaks in the plugin cache and under the Codex/Antigravity targets.
 Existing helper scripts are Python using only the standard library, or JavaScript run in
 the browser page (`md-research`, `x-research`). `yt-research` also needs the external
 `yt-dlp` command.
@@ -78,7 +77,7 @@ Commit history uses one commit per new skill, titled `Add <name> skill`.
 
 ## Testing a skill
 
-There is no build/lint/test framework. To test, install the skill (re-run the installer) and
+There is no build/lint/test framework. To test, install the skill (reinstall its plugin, or re-run the installer) and
 invoke it in an assistant session, or run its helper script directly, e.g.:
 
 ```bash

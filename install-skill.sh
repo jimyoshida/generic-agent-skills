@@ -3,25 +3,23 @@
 # Installs this repository's skills into user-level AI coding assistant scopes.
 #
 # Copies every skill directory found under <repo>/.claude/skills into the
-# user-level skills directories for Claude Code, GitHub Copilot, Codex CLI,
-# and/or Google Antigravity.
+# user-level skills directories for Codex CLI and/or Google Antigravity.
 # Each skill is a folder that contains a SKILL.md file.
 #
 # Target locations:
-#   - Claude Code:    ~/.claude/skills
-#   - GitHub Copilot: ~/.copilot/skills and ~/.agents/skills
 #   - Codex CLI:      ~/.agents/skills
 #   - Antigravity:    ~/.gemini/config/skills (App, IDE, and CLI)
-# A destination shared by several targets is copied to only once.
+#
+# Claude Code is not a target: install the skills there as plugins from this
+# repository's marketplace (.claude-plugin/marketplace.json) instead.
 #
 # Usage:
-#   ./install-skill.sh [-t|--target ClaudeCode|GitHubCopilot|Codex|Antigravity|All] [-s|--skip-existing] [-n|--dry-run] [-h|--help]
+#   ./install-skill.sh [-t|--target Codex|Antigravity|All] [-s|--skip-existing] [-n|--dry-run] [-h|--help]
 #
 # Examples:
 #   ./install-skill.sh
-#   ./install-skill.sh --target ClaudeCode --skip-existing
-#   ./install-skill.sh --target GitHubCopilot
-#   ./install-skill.sh --target ClaudeCode,Codex
+#   ./install-skill.sh --target Codex --skip-existing
+#   ./install-skill.sh --target Codex,Antigravity
 
 set -euo pipefail
 
@@ -31,13 +29,12 @@ DRY_RUN=0
 
 usage() {
     cat <<'EOF'
-Usage: install-skill.sh [-t|--target ClaudeCode|GitHubCopilot|Codex|Antigravity|All] [-s|--skip-existing] [-n|--dry-run] [-h|--help]
+Usage: install-skill.sh [-t|--target Codex|Antigravity|All] [-s|--skip-existing] [-n|--dry-run] [-h|--help]
 
 Options:
   -t, --target <name>   Which AI coding assistant(s) to install skills for.
-                         Valid values: ClaudeCode, GitHubCopilot, Codex, Antigravity,
-                         All (default).
-                         Comma-separate to pick several, e.g. ClaudeCode,Codex.
+                         Valid values: Codex, Antigravity, All (default).
+                         Comma-separate to pick several, e.g. Codex,Antigravity.
   -s, --skip-existing    Skip skills that already exist in the destination
                          (default: overwrite them).
   -f, --force            Deprecated no-op; overwriting is now the default.
@@ -76,17 +73,15 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
-want_claude=0; want_copilot=0; want_codex=0; want_antigravity=0
+want_codex=0; want_antigravity=0
 IFS=',' read -r -a target_list <<< "$TARGET"
 for t in "${target_list[@]}"; do
     case "$t" in
-        ClaudeCode)    want_claude=1 ;;
-        GitHubCopilot) want_copilot=1 ;;
         Codex)         want_codex=1 ;;
         Antigravity)   want_antigravity=1 ;;
-        All)           want_claude=1; want_copilot=1; want_codex=1; want_antigravity=1 ;;
+        All)           want_codex=1; want_antigravity=1 ;;
         *)
-            echo "Invalid -t/--target value: $t (expected ClaudeCode, GitHubCopilot, Codex, Antigravity, or All)" >&2
+            echo "Invalid -t/--target value: $t (expected Codex, Antigravity, or All)" >&2
             exit 1
             ;;
     esac
@@ -113,27 +108,12 @@ if [[ ! -d "$SOURCE_DIR" ]]; then
 fi
 
 # Destination directories based on target.
-# add_dest merges targets that share a path (~/.agents/skills) so it is copied once.
 dest_names=()
 dest_paths=()
 add_dest() {
-    local name="$1" path="$2" i
-    for i in "${!dest_paths[@]}"; do
-        if [[ "${dest_paths[$i]}" == "$path" ]]; then
-            dest_names[$i]="${dest_names[$i]} + $name"
-            return
-        fi
-    done
-    dest_names+=("$name")
-    dest_paths+=("$path")
+    dest_names+=("$1")
+    dest_paths+=("$2")
 }
-if [[ $want_claude -eq 1 ]]; then
-    add_dest 'Claude Code' "$HOME/.claude/skills"
-fi
-if [[ $want_copilot -eq 1 ]]; then
-    add_dest 'GitHub Copilot (primary)' "$HOME/.copilot/skills"
-    add_dest 'GitHub Copilot (shared)' "$HOME/.agents/skills"
-fi
 if [[ $want_codex -eq 1 ]]; then
     add_dest 'Codex CLI' "$HOME/.agents/skills"
 fi
