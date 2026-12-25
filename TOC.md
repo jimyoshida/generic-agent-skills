@@ -11,6 +11,7 @@
 	- backcast-roadmap — ゴールと期限から逆算したロードマップと、初週の具体的なToDoを作成
 	- prep-doc-writer — メモからPREP法で社内文書（報告書・社内メール・企画書など）を作成
 	- socratic-dialogue — ソクラテス式の問いかけで、課題への答えを自分で見つける手助け
+	- ywt-reflection — 箇条書きや音声メモから、YWT（やったこと・わかったこと・次にすること）形式の振り返りを作成
 - Research
 	- news-digest — OPMLのRSSフィードから直近7日のテーマ関連記事を集め、週間ニュースダイジェストを作成
 	- md-research — Mediumでテーマの人気記事（拍手数／フォロワー比が高い10本）を分析してレポート化
