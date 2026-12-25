@@ -19,4 +19,4 @@
 - Tech
 	- tech-explainer — 技術・ツール・概念を構造化されたフォーマットで解説
 	- wiki-history-checker — Wikipedia記事の年表・歴史セクションから抜けている出来事を調べて提案
-	- wiki-text-fetcher — Wikipedia（MediaWiki）ページのURLから生のウィキテキストを取得
+	- wikitext-fetcher — Wikipedia（MediaWiki）ページのURLから生のウィキテキストを取得
