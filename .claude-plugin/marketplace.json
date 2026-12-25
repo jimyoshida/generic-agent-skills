@@ -1,0 +1,71 @@
+{
+  "name": "generic-agent-skills",
+  "owner": {
+    "name": "Hajime Yoshida"
+  },
+  "metadata": {
+    "description": "Reusable AI-assistant skills, packaged as one plugin per category."
+  },
+  "plugins": [
+    {
+      "name": "english",
+      "description": "英和・和英辞書／類語辞典と、日本語⇔英語の翻訳",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.claude/skills/dictionary",
+        "./.claude/skills/translator"
+      ]
+    },
+    {
+      "name": "finance",
+      "description": "見過ごされている・売られすぎの日本株を発掘する銘柄リサーチ",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.claude/skills/ai-reversal-stocks",
+        "./.claude/skills/hidden-growth-stocks",
+        "./.claude/skills/oversold-quality-stocks"
+      ]
+    },
+    {
+      "name": "job",
+      "description": "逆算ロードマップ、PREP法の社内文書、ソクラテス式の壁打ち",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.claude/skills/backcast-roadmap",
+        "./.claude/skills/prep-doc-writer",
+        "./.claude/skills/socratic-dialogue"
+      ]
+    },
+    {
+      "name": "research",
+      "description": "RSS・Medium・X・YouTubeからテーマの人気記事・投稿を集めてレポート化",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.claude/skills/news-digest",
+        "./.claude/skills/md-research",
+        "./.claude/skills/x-research",
+        "./.claude/skills/yt-research"
+      ]
+    },
+    {
+      "name": "tech",
+      "description": "技術の構造化解説と、Wikipedia（MediaWiki）のウィキテキスト取得・年表チェック",
+      "version": "1.0.0",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./.claude/skills/tech-explainer",
+        "./.claude/skills/wiki-history-checker",
+        "./.claude/skills/wikitext-fetcher"
+      ]
+    }
+  ]
+}

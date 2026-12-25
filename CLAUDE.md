@@ -43,6 +43,14 @@ The two installers are kept at feature parity, and the target list is repeated i
 several places: each script's header comment, its target-selection logic, and
 `README.md`'s "Installation Locations". A change to targets or options touches all of them.
 
+## Claude Code plugins
+
+`.claude-plugin/marketplace.json` publishes each category in `TOC.md` as a Claude Code
+plugin (`english`, `finance`, `job`, `research`, `tech`). The entries use `source: "./"`
+with `strict: false` and list their skills as paths into `.claude/skills/`, so skills are
+not moved or duplicated and the installers are unaffected. A new or removed skill must be
+updated in `TOC.md` and in its plugin's `skills` list. Check with `claude plugin validate .`.
+
 ## Authoring a skill
 
 Each skill is a directory with a `SKILL.md` whose YAML frontmatter drives
