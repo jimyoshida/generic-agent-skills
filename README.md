@@ -64,27 +64,30 @@ GitHub Copilot is not supported for now.
 
 ## Available Skills
 
-Skills are located in [.claude/skills/](.claude/skills/). Each skill is a directory containing a `SKILL.md` file with the skill definition.
+Skills are grouped by category under [plugins/](plugins/), one plugin per category. See [TOC.md](TOC.md) for the list. Each skill is a directory containing a `SKILL.md` file with the skill definition.
 
 ## Skill Structure
 
-Each skill follows this structure:
+Each plugin and skill follows this structure:
 
 ```text
-.claude/skills/
-└── skill-name/
-    ├── SKILL.md          # Skill definition and instructions
-    └── [other files]     # Optional: examples, templates, etc.
+plugins/
+└── plugin-name/
+    ├── .claude-plugin/
+    │   └── plugin.json       # Plugin name, description, version
+    └── skills/
+        └── skill-name/
+            ├── SKILL.md      # Skill definition and instructions
+            └── [other files] # Optional: scripts, examples, templates, etc.
 ```
 
 ## Development
 
 To add a new skill to this repository:
 
-1. Create a directory under `.claude/skills/` with your skill name
+1. Create a directory under `plugins/<plugin>/skills/` with your skill name
 2. Add a `SKILL.md` file with skill metadata and instructions
-3. List it under its category in [TOC.md](TOC.md) and in that plugin's `skills` in
-   [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json)
+3. List it under its category in [TOC.md](TOC.md)
 4. Test the skill locally before committing
 5. Reinstall the plugin (Claude Code) or re-run `./Install-Skill.ps1` (Codex CLI, Antigravity)
 

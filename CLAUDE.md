@@ -8,15 +8,16 @@ A **source/distribution** repository for reusable AI-assistant skills. The skill
 authored here are meant to be *installed* into user-level scopes — they do **not**
 run from this repo.
 
-- Skill sources live under `.claude/skills/<name>/`. Note that Claude Code also
-  loads these as project skills when a session is opened in this repo.
+- Skill sources live under `plugins/<plugin>/skills/<name>/`, one plugin per category in
+  `TOC.md`. They are not project skills: to use one in Claude Code, install its plugin.
 
 ## Install pipeline
 
 Claude Code installs the skills as plugins (see below). `Install-Skill.ps1` (PowerShell 7+)
-copies every skill directory from `.claude/skills/` into the user-level scopes of the other
-assistants. A "skill" is any immediate subdirectory of `.claude/skills/` that contains a
-`SKILL.md`. Targets:
+copies every skill directory from `plugins/*/skills/` into the user-level scopes of the other
+assistants, flattened into one folder. A "skill" is any directory
+`plugins/<plugin>/skills/<name>/` that contains a `SKILL.md`; skill names must be unique
+across plugins. Targets:
 
 - Codex CLI → `~/.agents/skills`
 - Google Antigravity → `~/.gemini/config/skills` (global scope shared by the
@@ -45,10 +46,12 @@ several places: each script's header comment, its target-selection logic, and
 ## Claude Code plugins
 
 `.claude-plugin/marketplace.json` publishes each category in `TOC.md` as a Claude Code
-plugin (`english`, `finance`, `job`, `research`, `tech`). The entries use `source: "./"`
-with `strict: false` and list their skills as paths into `.claude/skills/`, so skills are
-not moved or duplicated and the installers read the same source. A new or removed skill must be
-updated in `TOC.md` and in its plugin's `skills` list. Check with `claude plugin validate .`.
+plugin (`english`, `finance`, `job`, `research`, `tech`). Each entry's `source` is its
+`plugins/<plugin>/` folder, which holds `.claude-plugin/plugin.json` (name, description,
+version) and `skills/`; skills are found from `skills/`, so the manifests do not list them.
+A new or removed skill goes in its plugin's `skills/` folder and in `TOC.md`. A new
+category needs a plugin folder, a `plugin.json`, and a marketplace entry. Check with
+`claude plugin validate .`.
 
 ## Authoring a skill
 
@@ -81,5 +84,5 @@ There is no build/lint/test framework. To test, install the skill (reinstall its
 invoke it in an assistant session, or run its helper script directly, e.g.:
 
 ```bash
-python .claude/skills/wikitext-fetcher/scripts/get_wikitext.py "<url>"
+python plugins/tech/skills/wikitext-fetcher/scripts/get_wikitext.py "<url>"
 ```

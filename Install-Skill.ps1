@@ -6,7 +6,7 @@
     Installs this repository's skills into user-level AI coding assistant scopes.
 
 .DESCRIPTION
-    Copies every skill directory found under <repo>/.claude/skills into the
+    Copies every skill directory found under <repo>/plugins/*/skills into the
     user-level skills directories for Codex CLI and/or Google Antigravity.
     Each skill is a folder that contains a SKILL.md file.
 
@@ -55,8 +55,8 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-# Source: .claude/skills relative to this script
-$SourceDir = Join-Path $PSScriptRoot '.claude/skills'
+# Source: plugins/<plugin>/skills/<skill> relative to this script
+$SourceDir = Join-Path $PSScriptRoot 'plugins'
 
 # Destination directories based on target
 $all = $Target -contains 'All'
@@ -73,9 +73,18 @@ if (-not (Test-Path -LiteralPath $SourceDir)) {
     throw "Source skills directory not found: $SourceDir"
 }
 
-# A skill is any immediate subdirectory of the source that contains a SKILL.md.
+# A skill is any directory plugins/<plugin>/skills/<skill> that contains a SKILL.md.
 $skills = @(Get-ChildItem -LiteralPath $SourceDir -Directory |
-    Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'SKILL.md') })
+    ForEach-Object { Join-Path $_.FullName 'skills' } |
+    Where-Object { Test-Path -LiteralPath $_ -PathType Container } |
+    ForEach-Object { Get-ChildItem -LiteralPath $_ -Directory } |
+    Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'SKILL.md') } |
+    Sort-Object Name)
+
+$duplicates = @($skills | Group-Object Name | Where-Object Count -gt 1)
+if ($duplicates) {
+    throw "Skill names must be unique across plugins: $($duplicates.Name -join ', ')"
+}
 
 if (-not $skills) {
     Write-Warning "No skills (directories containing SKILL.md) found in $SourceDir"

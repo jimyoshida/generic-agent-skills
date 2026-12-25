@@ -2,7 +2,7 @@
 #
 # Installs this repository's skills into user-level AI coding assistant scopes.
 #
-# Copies every skill directory found under <repo>/.claude/skills into the
+# Copies every skill directory found under <repo>/plugins/*/skills into the
 # user-level skills directories for Codex CLI and/or Google Antigravity.
 # Each skill is a folder that contains a SKILL.md file.
 #
@@ -98,9 +98,9 @@ else
     C_MAGENTA=''; C_CYAN=''; C_YELLOW=''; C_GREEN=''; C_RESET=''
 fi
 
-# Source: .claude/skills relative to this script
+# Source: plugins/<plugin>/skills/<skill> relative to this script
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SOURCE_DIR="$SCRIPT_DIR/.claude/skills"
+SOURCE_DIR="$SCRIPT_DIR/plugins"
 
 if [[ ! -d "$SOURCE_DIR" ]]; then
     echo "Source skills directory not found: $SOURCE_DIR" >&2
@@ -122,12 +122,21 @@ if [[ $want_antigravity -eq 1 ]]; then
     add_dest 'Antigravity' "$HOME/.gemini/config/skills"
 fi
 
-# A skill is any immediate subdirectory of the source that contains a SKILL.md.
+# A skill is any directory plugins/<plugin>/skills/<skill> that contains a SKILL.md.
 skills=()
-for dir in "$SOURCE_DIR"/*/; do
+skill_paths=()
+for dir in "$SOURCE_DIR"/*/skills/*/; do
     [[ -d "$dir" ]] || continue
     if [[ -f "${dir}SKILL.md" ]]; then
-        skills+=("$(basename "$dir")")
+        name="$(basename "$dir")"
+        for existing in "${skills[@]+"${skills[@]}"}"; do
+            if [[ "$existing" == "$name" ]]; then
+                echo "Skill names must be unique across plugins: $name" >&2
+                exit 1
+            fi
+        done
+        skills+=("$name")
+        skill_paths+=("${dir%/}")
     fi
 done
 
@@ -158,8 +167,9 @@ for i in "${!dest_paths[@]}"; do
     installed=0
     skipped=0
 
-    for skill in "${skills[@]}"; do
-        src_path="$SOURCE_DIR/$skill"
+    for j in "${!skills[@]}"; do
+        skill="${skills[$j]}"
+        src_path="${skill_paths[$j]}"
         target_path="$dest_dir/$skill"
 
         if [[ -e "$target_path" && "$SKIP_EXISTING" -eq 1 ]]; then

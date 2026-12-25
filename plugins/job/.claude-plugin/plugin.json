@@ -1,0 +1,8 @@
+{
+  "name": "job",
+  "description": "逆算ロードマップ、PREP法の社内文書、ソクラテス式の壁打ち、YWTの振り返り",
+  "version": "1.0.0",
+  "author": {
+    "name": "Hajime Yoshida"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "tech",
+  "description": "技術の構造化解説と、Wikipedia（MediaWiki）のウィキテキスト取得・年表チェック",
+  "version": "1.0.0",
+  "author": {
+    "name": "Hajime Yoshida"
+  }
+}
