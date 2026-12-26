@@ -10,26 +10,31 @@
     {
       "name": "english",
       "description": "英和・和英辞書／類語辞典と、日本語⇔英語の翻訳",
+      "version": "1.0.0",
       "source": "./plugins/english"
     },
     {
       "name": "finance",
       "description": "見過ごされている・売られすぎの日本株を発掘する銘柄リサーチ",
+      "version": "1.0.0",
       "source": "./plugins/finance"
     },
     {
       "name": "job",
       "description": "逆算ロードマップ、PREP法の社内文書、ソクラテス式の壁打ち、YWTの振り返り",
+      "version": "1.0.0",
       "source": "./plugins/job"
     },
     {
       "name": "research",
       "description": "RSS・Medium・X・YouTubeからテーマの人気記事・投稿を集めてレポート化",
+      "version": "1.0.0",
       "source": "./plugins/research"
     },
     {
       "name": "tech",
       "description": "技術の構造化解説と、Wikipedia（MediaWiki）のウィキテキスト取得・年表チェック",
+      "version": "1.0.0",
       "source": "./plugins/tech"
     }
   ]

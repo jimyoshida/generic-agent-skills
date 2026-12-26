@@ -68,13 +68,11 @@ Skills are grouped by category under [plugins/](plugins/), one plugin per catego
 
 ## Skill Structure
 
-Each plugin and skill follows this structure:
+Each plugin and skill follows this structure (plugin names, descriptions and versions are in [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json)):
 
 ```text
 plugins/
 └── plugin-name/
-    ├── .claude-plugin/
-    │   └── plugin.json       # Plugin name, description, version
     └── skills/
         └── skill-name/
             ├── SKILL.md      # Skill definition and instructions

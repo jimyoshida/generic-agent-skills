@@ -46,11 +46,12 @@ several places: each script's header comment, its target-selection logic, and
 ## Claude Code plugins
 
 `.claude-plugin/marketplace.json` publishes each category in `TOC.md` as a Claude Code
-plugin (`english`, `finance`, `job`, `research`, `tech`). Each entry's `source` is its
-`plugins/<plugin>/` folder, which holds `.claude-plugin/plugin.json` (name, description,
-version) and `skills/`; skills are found from `skills/`, so the manifests do not list them.
+plugin (`english`, `finance`, `job`, `research`, `tech`). Each entry holds the plugin's
+name, description and version, and its `source` is its `plugins/<plugin>/` folder. The
+plugin folders have no `plugin.json`, so `marketplace.json` is the only place for that
+metadata; skills are found from each folder's `skills/`, so nothing lists them.
 A new or removed skill goes in its plugin's `skills/` folder and in `TOC.md`. A new
-category needs a plugin folder, a `plugin.json`, and a marketplace entry. Check with
+category needs a plugin folder and a marketplace entry. Check with
 `claude plugin validate .`.
 
 ## Authoring a skill

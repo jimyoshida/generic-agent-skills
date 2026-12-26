@@ -1,8 +1,0 @@
-{
-  "name": "research",
-  "description": "RSS・Medium・X・YouTubeからテーマの人気記事・投稿を集めてレポート化",
-  "version": "1.0.0",
-  "author": {
-    "name": "Hajime Yoshida"
-  }
-}
