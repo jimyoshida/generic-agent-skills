@@ -1,0 +1,11 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "finance",
+  "displayName": "Finance",
+  "version": "1.0.0",
+  "description": "見過ごされている・売られすぎの日本株を発掘する銘柄リサーチ",
+  "author": {
+    "name": "Hajime Yoshida"
+  },
+  "repository": "https://github.com/jimyoshida/generic-agent-skills"
+}

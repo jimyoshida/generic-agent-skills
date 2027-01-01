@@ -1,0 +1,11 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "tech",
+  "displayName": "Tech",
+  "version": "1.0.0",
+  "description": "技術の構造化解説と、Wikipedia（MediaWiki）のウィキテキスト取得・年表チェック",
+  "author": {
+    "name": "Hajime Yoshida"
+  },
+  "repository": "https://github.com/jimyoshida/generic-agent-skills"
+}

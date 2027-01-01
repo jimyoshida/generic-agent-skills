@@ -1,0 +1,11 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "research",
+  "displayName": "Research",
+  "version": "1.0.0",
+  "description": "RSS・Medium・X・YouTubeからテーマの人気記事・投稿を集めてレポート化",
+  "author": {
+    "name": "Hajime Yoshida"
+  },
+  "repository": "https://github.com/jimyoshida/generic-agent-skills"
+}

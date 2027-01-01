@@ -1,0 +1,11 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "job",
+  "displayName": "Job",
+  "version": "1.0.0",
+  "description": "逆算ロードマップ、PREP法の社内文書、ソクラテス式の壁打ち、YWTの振り返り",
+  "author": {
+    "name": "Hajime Yoshida"
+  },
+  "repository": "https://github.com/jimyoshida/generic-agent-skills"
+}
