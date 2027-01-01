@@ -9,7 +9,7 @@
   "plugins": [
     {
       "name": "english",
-      "description": "英和・和英辞書／類語辞典と、日本語⇔英語の翻訳",
+      "description": "英和・和英辞書／類語辞典、日本語⇔英語の翻訳、単語帳フラッシュカード",
       "version": "1.0.0",
       "source": "./plugins/english"
     },
