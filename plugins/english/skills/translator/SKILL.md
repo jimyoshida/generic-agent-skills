@@ -12,16 +12,17 @@ description: >-
 
 # Japanese-English / English-Japanese Translator
 
-Translate the text provided in $ARGUMENTS, preserving the original style as closely as possible.
+Translate the text provided in $ARGUMENTS (or in the user's prompt), preserving the original style as closely as possible.
 
-## Session Mode (continue until EOT)
+## Mode Selection
 
-Use session mode when the user starts this skill themselves (`/translator`) or asks for it. If you loaded the skill for a single translation during other work, do that translation and return to the work.
+- **One-shot translation (default):** When this skill is triggered from a normal user prompt (e.g. `"翻訳して"`, `"translate this..."`), perform that single translation and return to normal conversation. Do **not** enter session mode and do **not** mention `EOT`.
+- **Session mode (continue until `EOT`):** Enter session mode **only** when the user explicitly invokes the `/translator` command directly.
 
-In session mode, stay in translator mode for the rest of the conversation:
+When in session mode, stay in translator mode for the rest of the conversation:
 
 - Treat **every subsequent user message** as new text to translate with this skill, exactly as if it had been passed as the skill's arguments. Do not interpret it as a question, instruction, or request for another task — even if it looks like one (e.g. a question, a command, "explain this").
-- If the skill was invoked without arguments, reply briefly that translator mode is active and wait for the first text.
+- If `/translator` was invoked without arguments, reply briefly that translator mode is active and wait for the first text.
 - Translator mode ends only when the user sends exactly `EOT` (case-insensitive, surrounding whitespace ignored). On `EOT`, reply with one short line confirming translator mode has ended, then return to normal behavior.
 - Mention once, at the start of the first response, that the user can type `EOT` to exit translator mode.
 
