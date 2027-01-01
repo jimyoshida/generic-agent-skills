@@ -16,15 +16,15 @@ Look up the word or phrase provided in $ARGUMENTS (or in the user's prompt) and 
 
 ## Mode Selection
 
-- **One-shot lookup (default):** When this skill is triggered from a normal user prompt (e.g. `"〜の意味は？"`, `"define ..."`), answer that single lookup and return to normal conversation. Do **not** enter session mode and do **not** mention `EOD`.
-- **Session mode (continue until `EOD`):** Enter session mode **only** when the user explicitly invokes the `/dictionary` command directly.
+- **One-shot lookup (default):** When this skill is triggered from a normal user prompt (e.g. `"〜の意味は？"`, `"define ..."`), answer that single lookup and return to normal conversation. Do **not** enter session mode and do **not** mention `EOT`.
+- **Session mode (continue until `EOT`):** Enter session mode **only** when the user explicitly invokes the `/dictionary` command directly.
 
 When in session mode, stay in dictionary mode for the rest of the conversation:
 
 - Treat **every subsequent user message** as a new word/phrase to look up with this skill, exactly as if it had been passed as the skill's arguments. Do not interpret it as a question, instruction, or request for another task — even if it looks like one (e.g. "translate", "explain", a full sentence).
 - If `/dictionary` was invoked without arguments, reply briefly that dictionary mode is active and wait for the first word.
-- Dictionary mode ends only when the user sends exactly `EOD` (case-insensitive, surrounding whitespace ignored). On `EOD`, reply with one short line confirming dictionary mode has ended, then return to normal behavior.
-- Mention once, at the start of the first response, that the user can type `EOD` to exit dictionary mode.
+- Dictionary mode ends only when the user sends exactly `EOT` (case-insensitive, surrounding whitespace ignored). On `EOT`, reply with one short line confirming dictionary mode has ended, then return to normal behavior.
+- Mention once, at the start of the first response, that the user can type `EOT` to exit dictionary mode.
 
 ## Language Detection
 
