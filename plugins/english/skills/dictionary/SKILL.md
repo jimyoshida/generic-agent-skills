@@ -1,6 +1,13 @@
 ---
 name: dictionary
-description: Use as an English-Japanese / Japanese-English dictionary and thesaurus. Triggered when the user wants to look up word meanings, translations, synonyms, antonyms, collocations, or etymology. Keywords include "meaning", "define", "translate", "synonym", "antonym", "collocation", "etymology", "thesaurus", "dictionary".
+description: >-
+  Use as an English-Japanese / Japanese-English dictionary and thesaurus for
+  looking up a single word, idiom, or short expression — its definitions, IPA,
+  nuances, synonyms, antonyms, collocations, etymology/PIE root, or how to say
+  a specific word in English/Japanese (e.g., "meaning", "define", "synonym",
+  "antonym", "collocation", "etymology", "thesaurus", "dictionary", "〜の意味",
+  "〜を英語で何と言う", "類義語", "語源"). Not for translating full sentences,
+  paragraphs, or passages — use the translator skill for those.
 ---
 
 # English-Japanese / Japanese-English Dictionary & Thesaurus

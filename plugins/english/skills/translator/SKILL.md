@@ -1,6 +1,13 @@
 ---
 name: translator
-description: Use as a Japanese-English / English-Japanese translator. Triggered when the user wants to translate text between Japanese and English. Keywords include "translate", "translation", "put into English", "put into Japanese", "English version", "Japanese version".
+description: >-
+  Use as a Japanese-English / English-Japanese translator to translate
+  sentences, paragraphs, emails, articles, or other multi-word passages while
+  preserving tone, register, and style (e.g., "translate", "translation",
+  "put into English", "put into Japanese", "English version", "Japanese
+  version", "翻訳して", "英訳して", "和訳して", "英語にして", "日本語にして").
+  Not for looking up a single word's meaning, synonyms, collocations, or
+  etymology — use the dictionary skill for those.
 ---
 
 # Japanese-English / English-Japanese Translator
