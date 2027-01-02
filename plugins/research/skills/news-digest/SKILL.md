@@ -18,7 +18,7 @@ Collect the articles from the past 7 days (168 hours) from the RSS feeds in an O
 ## Paths
 
 - Skill directory: the directory that contains this SKILL.md (referred to below as `<this-skill-dir>`). The same source is installed to several locations, so always resolve the bundled scripts relative to this directory, never through a fixed path.
-- OPML: `~/Documents/my.opml` (`%USERPROFILE%\Documents\my.opml` on Windows)
+- OPML: `./my.opml` in the current working directory.
   - If it is missing, do not substitute another file; ask the user where it is.
 - Output: `news-digest-<theme>.md` in the current working directory. Overwrite an existing file.
   - `<theme>` is the theme made safe for a file name: replace whitespace and the characters `\ / : * ? " < > |` with `-`, collapse repeated `-`, and trim `-` from both ends. Japanese characters may stay as they are.
@@ -32,7 +32,7 @@ The bundled script reads the OPML, fetches every feed in parallel, filters by da
 
 ```bash
 python "<this-skill-dir>/scripts/fetch_feeds.py" \
-  --opml ~/Documents/my.opml \
+  --opml ./my.opml \
   --hours 168 --out "<temp dir>/feeds.json"
 ```
 
