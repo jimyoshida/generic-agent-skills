@@ -1,6 +1,6 @@
 ---
 name: x-research
-description: Takes a theme, uses a browser (Claude in Chrome) to search X (Twitter) for posts on it from the last 90 days, picks the 10 with the highest likes-to-followers ratio (posts that "punched above their account's weight"), reads each post with its thread, and writes a Japanese Markdown report `x-research-<theme>.md` summarising the overlapping content repeatedly conveyed across those posts. Use whenever the user wants to research what popular X posts on a topic are saying — e.g. "Xで〇〇のバズってるポストを調べて", "〇〇についてXで伸びてる投稿の内容をまとめて", "フォロワーに対していいねが多いポストを調べて", "伸びてるツイートで共通して語られている内容をまとめて", "Xリサーチ 〇〇", "Twitterで〇〇をリサーチして", "research viral X posts / tweets about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention likes or the ratio explicitly.
+description: Takes a theme, uses a browser (Claude in Chrome) to search X (Twitter) for posts on it from the last 90 days, picks the 10 with the highest likes-to-followers ratio (posts that "punched above their account's weight"), reads each post with its thread, and writes a Japanese Markdown report `./out/x-research-<theme>.md` summarising the overlapping content repeatedly conveyed across those posts. Use whenever the user wants to research what popular X posts on a topic are saying — e.g. "Xで〇〇のバズってるポストを調べて", "〇〇についてXで伸びてる投稿の内容をまとめて", "フォロワーに対していいねが多いポストを調べて", "伸びてるツイートで共通して語られている内容をまとめて", "Xリサーチ 〇〇", "Twitterで〇〇をリサーチして", "research viral X posts / tweets about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention likes or the ratio explicitly.
 version: 1.0.0
 argument-hint: <theme>
 disable-model-invocation: true
@@ -27,7 +27,7 @@ The ratio, not the raw like count, is the selection criterion because it surface
 ## Paths
 
 - Skill directory: the directory that contains this SKILL.md (referred to below as `<this-skill-dir>`). The same source is installed to several locations, so always refer to the bundled scripts relative to this directory, never through a fixed path.
-- Output: `x-research-<theme>.md` in the current working directory. Overwrite an existing file.
+- Output: `./out/x-research-<theme>.md` in the current working directory (create `./out` if it does not exist). Overwrite an existing file.
   - `<theme>` is the theme made safe for a file name: replace whitespace and the characters `\ / : * ? " < > |` with `-`, collapse repeated `-`, and trim `-` from both ends. Japanese characters may stay as they are.
 
 ## Steps
@@ -83,7 +83,7 @@ Across the 10 posts, identify **content that is repeatedly conveyed** across mul
 
 ### 6. Write the report
 
-Write `x-research-<theme>.md` in Japanese (quote posts in their original language only when needed, adding a short Japanese gloss), using this structure:
+Write `./out/x-research-<theme>.md` in Japanese (quote posts in their original language only when needed, adding a short Japanese gloss), using this structure:
 
 ```markdown
 # X リサーチ:「<theme>」

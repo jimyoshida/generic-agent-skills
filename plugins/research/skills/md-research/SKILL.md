@@ -1,6 +1,6 @@
 ---
 name: md-research
-description: Takes a theme, uses a browser (Claude in Chrome) to search Medium for articles on it published within the last six months, picks the 10 with the highest claps-to-author-followers ratio (articles that "punched above their author's weight"), reads their full text, and writes a Japanese Markdown report `md-research-<theme>.md` summarising the overlapping content repeatedly conveyed across those articles. Use whenever the user wants to research what popular Medium articles on a topic are saying — e.g. "Mediumで〇〇の記事を調べて", "〇〇についてMediumで伸びてる記事の内容をまとめて", "フォロワーに対して拍手が多い記事を調べて", "Mediumの人気記事で共通して語られている内容をまとめて", "Mediumリサーチ 〇〇", "research popular Medium articles about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention claps or the ratio explicitly.
+description: Takes a theme, uses a browser (Claude in Chrome) to search Medium for articles on it published within the last six months, picks the 10 with the highest claps-to-author-followers ratio (articles that "punched above their author's weight"), reads their full text, and writes a Japanese Markdown report `./out/md-research-<theme>.md` summarising the overlapping content repeatedly conveyed across those articles. Use whenever the user wants to research what popular Medium articles on a topic are saying — e.g. "Mediumで〇〇の記事を調べて", "〇〇についてMediumで伸びてる記事の内容をまとめて", "フォロワーに対して拍手が多い記事を調べて", "Mediumの人気記事で共通して語られている内容をまとめて", "Mediumリサーチ 〇〇", "research popular Medium articles about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention claps or the ratio explicitly.
 version: 1.0.0
 argument-hint: <theme>
 disable-model-invocation: true
@@ -27,7 +27,7 @@ The ratio, not the raw clap count, is the selection criterion because it surface
 ## Paths
 
 - Skill directory: the directory that contains this SKILL.md (referred to below as `<this-skill-dir>`). The same source is installed to several locations, so always refer to the bundled scripts relative to this directory, never through a fixed path.
-- Output: `md-research-<theme>.md` in the current working directory. Overwrite an existing file.
+- Output: `./out/md-research-<theme>.md` in the current working directory (create `./out` if it does not exist). Overwrite an existing file.
   - `<theme>` is the theme made safe for a file name: replace whitespace and the characters `\ / : * ? " < > |` with `-`, collapse repeated `-`, and trim `-` from both ends. Japanese characters may stay as they are.
 - Put intermediate files (`candidates.json`, `articles.json`) in a temporary directory (the session scratchpad if the assistant has one), never in the working directory.
 
@@ -76,7 +76,7 @@ Across the 10 articles, identify **content that is repeatedly conveyed** across 
 
 ### 7. Write the report
 
-Write `md-research-<theme>.md` in Japanese (keep article titles in their original language), using this structure:
+Write `./out/md-research-<theme>.md` in Japanese (keep article titles in their original language), using this structure:
 
 ```markdown
 # Medium リサーチ:「<theme>」

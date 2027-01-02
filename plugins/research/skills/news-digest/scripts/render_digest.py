@@ -2,7 +2,7 @@
 """Render a curated digest JSON into the news-digest Markdown file.
 
 Usage:
-    python render_digest.py --in digest.json --out news-digest-<theme>.md
+    python render_digest.py --in digest.json --out ./out/news-digest-<theme>.md
 
 Input JSON:
 {
@@ -18,6 +18,7 @@ Input JSON:
 """
 import argparse
 import json
+import os
 import re
 from urllib.parse import urlsplit
 
@@ -75,6 +76,7 @@ def main():
                 lines += [md(art["summary"]), ""]
     lines += ["---", "", f"*RSSレポート生成: {md(d['generated'])}*", ""]
 
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines))
     print(a.out)

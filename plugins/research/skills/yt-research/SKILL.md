@@ -1,6 +1,6 @@
 ---
 name: yt-research
-description: Takes a theme, uses yt-dlp to find YouTube videos on it posted within the last six months, picks the 10 with the highest likes-to-subscribers ratio (videos that "punched above their channel's weight"), reads their transcripts, and writes a Japanese Markdown report `yt-research-<theme>.md` summarising the overlapping content repeatedly conveyed across those videos. Use whenever the user wants to research what popular YouTube videos on a topic are saying — e.g. "〇〇の動画で伸びてるものの内容をまとめて", "登録者に対して高評価が多い動画を調べて", "バズってるYouTube動画で共通して語られている内容をまとめて", "YouTubeリサーチ 〇〇", "yt-dlpで動画を調べて文字起こしから要約して", "research viral YouTube videos about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention yt-dlp or the ratio explicitly.
+description: Takes a theme, uses yt-dlp to find YouTube videos on it posted within the last six months, picks the 10 with the highest likes-to-subscribers ratio (videos that "punched above their channel's weight"), reads their transcripts, and writes a Japanese Markdown report `./out/yt-research-<theme>.md` summarising the overlapping content repeatedly conveyed across those videos. Use whenever the user wants to research what popular YouTube videos on a topic are saying — e.g. "〇〇の動画で伸びてるものの内容をまとめて", "登録者に対して高評価が多い動画を調べて", "バズってるYouTube動画で共通して語られている内容をまとめて", "YouTubeリサーチ 〇〇", "yt-dlpで動画を調べて文字起こしから要約して", "research viral YouTube videos about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention yt-dlp or the ratio explicitly.
 version: 1.0.0
 argument-hint: <theme>
 disable-model-invocation: true
@@ -21,7 +21,7 @@ The ratio, not the raw like count, is the selection criterion because it surface
 ## Paths
 
 - Skill directory: the directory that contains this SKILL.md (referred to below as `<this-skill-dir>`). The same source is installed to several locations, so always call the bundled script relative to this directory, never through a fixed path.
-- Output: `yt-research-<theme>.md` in the current working directory. Overwrite an existing file.
+- Output: `./out/yt-research-<theme>.md` in the current working directory (create `./out` if it does not exist). Overwrite an existing file.
   - `<theme>` is the theme made safe for a file name: replace whitespace and the characters `\ / : * ? " < > |` with `-`, collapse repeated `-`, and trim `-` from both ends. Japanese characters may stay as they are.
 - Put intermediate files (JSON, transcripts) in a temporary directory (the session scratchpad if the assistant has one), never in the working directory.
 
@@ -62,7 +62,7 @@ Across the 10 videos, identify **content that is repeatedly conveyed** across mu
 
 ### 5. Write the report
 
-Write `yt-research-<theme>.md` in Japanese (keep video titles in their original language), using this structure:
+Write `./out/yt-research-<theme>.md` in Japanese (keep video titles in their original language), using this structure:
 
 ```markdown
 # YouTube リサーチ:「<theme>」
