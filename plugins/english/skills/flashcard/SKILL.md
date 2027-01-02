@@ -1,23 +1,23 @@
 ---
 name: flashcard
 description: >-
-  Run an interactive vocabulary flashcard session from text files in
-  ~/Flashcards. Picks one word or idiom uniformly at random across all lines
-  (or from a specified file), asks whether you have memorized it, deletes the
-  line from its file on Yes, or looks up its meaning with the dictionary skill
-  on No, and continues until EOT. Direct slash-command invocation only
-  (/flashcard [file]).
+  Run an interactive vocabulary flashcard session from text files in the
+  workspace's Flashcards directory (./Flashcards). Picks one word or idiom
+  uniformly at random across all lines (or from a specified file), asks whether
+  you have memorized it, deletes the line from its file on Yes, or looks up its
+  meaning with the dictionary skill on No, and continues until EOT. Direct
+  slash-command invocation only (/flashcard [file]).
 version: 1.0.0
 argument-hint: "[file]"
 disable-model-invocation: true
 ---
 
-# Flashcard Quiz (`~/Flashcards`)
+# Flashcard Quiz (`./Flashcards`)
 
 Run a continuous vocabulary flashcard session using the plain-text word lists in
-`~/Flashcards` (one word or idiom per line). This skill runs only when invoked
-directly via `/flashcard` and stays active until the user exits (`EOT` or a
-stop request).
+the workspace's `Flashcards` directory (`./Flashcards`, one word or idiom per
+line). This skill runs only when invoked directly via `/flashcard` and stays
+active until the user exits (`EOT` or a stop request).
 
 ## Paths & Script
 
@@ -26,21 +26,20 @@ stop request).
   script relative to `<this-skill-dir>`, never via a hardcoded path.
 - Helper script: `<this-skill-dir>/scripts/flashcard.py` (Python 3 standard
   library only; use `python` if `python3` is unavailable).
+- Flashcard directory: `./Flashcards` in the current workspace (working
+  directory). Always run the script from the workspace root (or pass
+  `--dir "<workspace>/Flashcards"` if running from another directory).
 - Using the script ensures genuinely uniform random selection across all
   non-empty lines and atomic, verified line deletion (confirming both line
   number and exact text before writing, preserving original line endings and
   UTF-8 BOM, and keeping empty files intact).
-- Note on permissions: `~/Flashcards` is usually outside the current project
-  workspace, so if a sandboxed shell blocks access to it, run the script with
-  access to `~/Flashcards` (or request approval) rather than guessing or
-  fabricating words.
 
 ## Arguments
 
 `$ARGUMENTS` is optional:
 
 - **Empty (default):** pick uniformly across all non-empty lines of every
-  `*.txt` file in `~/Flashcards` (empty files are skipped automatically).
+  `*.txt` file in `./Flashcards` (empty files are skipped automatically).
 - **File name(s)** (e.g. `25.04`, `25.04.txt`): pass `--file <name>` (repeat
   for multiple files) to restrict the session to those file(s).
 - If the requested file does not exist, show the available files reported by

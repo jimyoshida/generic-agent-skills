@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pick a random flashcard entry or delete a memorized entry from ~/Flashcards.
+"""Pick a random flashcard entry or delete a memorized entry from ./Flashcards.
 
 Usage:
     python3 flashcard.py pick [--dir PATH] [--file NAME] [--exclude TERM ...] [--seed INT]
@@ -18,7 +18,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-DEFAULT_DIR = Path("~/Flashcards")
+DEFAULT_DIR = Path("Flashcards")
 
 
 def _configure_stdio() -> None:
@@ -246,12 +246,12 @@ def cmd_list(args: argparse.Namespace) -> dict:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Manage ~/Flashcards text files for the flashcard skill."
+        description="Manage ./Flashcards text files for the flashcard skill."
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     p_pick = subparsers.add_parser("pick", help="Pick one random entry uniformly across all lines.")
-    p_pick.add_argument("--dir", help="Flashcards directory (default: ~/Flashcards).")
+    p_pick.add_argument("--dir", help="Flashcards directory (default: ./Flashcards).")
     p_pick.add_argument(
         "--file",
         action="append",
@@ -266,14 +266,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_pick.set_defaults(func=cmd_pick)
 
     p_del = subparsers.add_parser("delete", help="Delete one verified line from a flashcard file.")
-    p_del.add_argument("--dir", help="Flashcards directory (default: ~/Flashcards).")
+    p_del.add_argument("--dir", help="Flashcards directory (default: ./Flashcards).")
     p_del.add_argument("--file", required=True, help="Target .txt filename or path inside --dir.")
     p_del.add_argument("--line", required=True, type=int, help="1-based line number to delete.")
     p_del.add_argument("--term", required=True, help="Expected trimmed text of the line.")
     p_del.set_defaults(func=cmd_delete)
 
     p_list = subparsers.add_parser("list", help="List flashcard files and remaining entry counts.")
-    p_list.add_argument("--dir", help="Flashcards directory (default: ~/Flashcards).")
+    p_list.add_argument("--dir", help="Flashcards directory (default: ./Flashcards).")
     p_list.set_defaults(func=cmd_list)
 
     return parser
