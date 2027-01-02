@@ -1,22 +1,22 @@
 ---
 name: md-research
-description: Takes a theme, uses a browser (Claude in Chrome) to search Medium for articles on it published within the last six months, picks the 10 with the highest claps-to-author-followers ratio (articles that "punched above their author's weight"), reads their full text, and writes a Japanese Markdown report `md-research-<theme>.md` analysing why each one drew so many claps and summarising, in a table, what the articles have in common. Use whenever the user wants to research what makes Medium articles on a topic succeed — e.g. "Mediumで〇〇の記事を調べて", "〇〇についてMediumで伸びてる記事を分析して", "フォロワーに対して拍手が多い記事を調べて", "Mediumの人気記事の共通点をまとめて", "Mediumリサーチ 〇〇", "research popular Medium articles about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention claps or the ratio explicitly.
+description: Takes a theme, uses a browser (Claude in Chrome) to search Medium for articles on it published within the last six months, picks the 10 with the highest claps-to-author-followers ratio (articles that "punched above their author's weight"), reads their full text, and writes a Japanese Markdown report `md-research-<theme>.md` summarising the overlapping content repeatedly conveyed across those articles. Use whenever the user wants to research what popular Medium articles on a topic are saying — e.g. "Mediumで〇〇の記事を調べて", "〇〇についてMediumで伸びてる記事の内容をまとめて", "フォロワーに対して拍手が多い記事を調べて", "Mediumの人気記事で共通して語られている内容をまとめて", "Mediumリサーチ 〇〇", "research popular Medium articles about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention claps or the ratio explicitly.
 version: 1.0.0
 argument-hint: <theme>
 disable-model-invocation: true
 ---
 
-# md-research — Medium articles that outperform their author's following
+# md-research — Summarise overlapping content in high-resonance Medium articles
 
-From Medium articles on a theme published in the last six months, pick the 10 with the most claps relative to their author's follower count, read them in full, analyse why they drew so many claps, and summarise what they have in common in a Markdown report.
+From Medium articles on a theme published in the last six months, pick the 10 with the most claps relative to their author's follower count, read them in full, and write a Japanese Markdown report summarising the content repeatedly conveyed across them.
 
-The ratio, not the raw clap count, is the selection criterion because it surfaces articles that succeeded on the strength of **the article itself — its angle, title and structure** — rather than on a big author's existing audience. Keep that lens throughout the analysis: what in the article pulled readers in?
+The ratio, not the raw clap count, is the selection criterion because it surfaces articles valued for **their content itself** rather than for a big author's existing audience. Focus strictly on **what the articles say and where their content overlaps** — do not analyse why each article got claps or how it was written.
 
 ## Requirements
 
 - A browser tool that can navigate, run JavaScript in the page and read page text — **Claude in Chrome** (`mcp__claude-in-chrome__*`) in Claude Code. If no such tool is available, tell the user this skill needs it and stop; do not fall back to fetching Medium by HTTP (search results load dynamically and member-only articles need the user's sign-in).
 - Python 3 for the ranking script (standard library only).
-- Member-only articles are read in full only if the user is signed in to Medium with a membership in that browser. Otherwise only the opening is visible; analyse what is there and mark it (see step 4).
+- Member-only articles are read in full only if the user is signed in to Medium with a membership in that browser. Otherwise only the opening is visible; summarise what is there and mark it (see step 4).
 
 ## Argument: theme
 
@@ -62,25 +62,17 @@ python "<this-skill-dir>/scripts/rank_articles.py" "<temp dir>/candidates.json" 
 
 ### 4. Read each top article in full
 
-For each `top` entry in `articles.json`, navigate to its `url` and read it with the **get page text** tool (raise the character limit so long articles are not cut off). Read **the whole** article — do not judge from the opening alone; the structure and the ending are part of why an article performs.
+For each `top` entry in `articles.json`, navigate to its `url` and read it with the **get page text** tool (raise the character limit so long articles are not cut off). Read **the whole** article — do not judge from the opening alone; key points, concrete examples and conclusions often appear later in the body.
 
-If the text is far shorter than the reading time suggests (roughly under 200 words per minute of `reading_min`) and the article is `member_only`, only the opening was visible: mark it 「冒頭のみ（メンバー限定）」 and analyse only what is there.
+If the text is far shorter than the reading time suggests (roughly under 200 words per minute of `reading_min`) and the article is `member_only`, only the opening was visible: mark it 「冒頭のみ（メンバー限定）」 and summarise only what is there.
 
-### 5. Analyse each article
+### 5. Extract key content from each article
 
-For each article, consider why it drew so many claps relative to its author's followers, from these angles. Draw the evidence from the text, title, subtitle and numbers; never fill gaps with guesses.
+For each article, extract what it actually conveys — its main claims, know-how, findings, tools or methods, concrete examples, caveats, and conclusions. Draw strictly from the article text; never fill gaps with guesses. Do not analyse why the article drew claps or evaluate its title, hook, or writing style.
 
-- **Title and angle**: what makes people want to click — numbers and lists, first-hand testing ("I tested…"), surprise or contrarian claims, gain/loss, a concrete pain point, timeliness
-- **Opening hook (first few paragraphs)**: conclusion up front, a story, a problem statement, a promised benefit… Quote the actual wording briefly
-- **Structure**: list/ranking, step-by-step guide, comparison, case study, personal story, opinion piece
-- **Value of the information**: original data or experiments, first-hand experience, code and commands that work, expertise, information not available elsewhere
-- **Readability**: headings, short paragraphs, images and diagrams, code blocks, density of concrete examples
-- **Ending and call to action**
-- **External factors**: publication (an article in a large publication reaches its readers too — note it), news and trends, timing, member-only or free
+### 6. Synthesise overlapping content
 
-### 6. Extract what the articles have in common
-
-Across the 10 articles, identify **content they have in common** (claims, know-how, tools, topics that several articles talk about) and **writing traits they share** (title, structure, hook, …). Count how many articles each one applies to and order them from most to fewest. A trait seen in only one article is not a commonality.
+Across the 10 articles, identify **content that is repeatedly conveyed** across multiple articles (claims, know-how, findings, tools, methods, caveats, or perspectives that 2 or more articles share). Group equivalent points even when phrased differently, count how many articles cover each one, and order them from most to fewest. A point mentioned in only one article is not an overlap. If articles disagree or state different assumptions on an overlapping topic, note that too. Do not extract writing style, title, hook, or formatting traits.
 
 ### 7. Write the report
 
@@ -100,32 +92,23 @@ Write `md-research-<theme>.md` in Japanese (keep article titles in their origina
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | [タイトル](URL) | 著者名 | Publication名 / 個人 | 1.2万 | 356 | 0.03 | 4 | YYYY-MM-DD | 7分 | 🔒 |
 
-## 2. 各記事の考察
+## 2. 重複して伝えられている内容のサマリー
 
-### 1. [タイトル](URL)
-- **概要**: 記事の内容を 2〜3 文で
-- **伸びた理由**:
-  - タイトル・切り口: …
-  - 冒頭の掴み: 「…」(引用) …
-  - 構成: …
-  - （他に効いている観点があれば）
-- **ひとことで**: この記事が伸びた一番の理由
+（複数の記事で繰り返し伝えられている主張・知見・ノウハウ・注意点などを整理して要約する。まず全体像を 1〜2 段落で述べたうえで、重複度の高いトピックごとに具体的内容と該当記事（#1, #3 など）をまとめる。記事間で意見や前提が異なる点があればあわせて記す）
 
-## 3. 共通点
+### 重複トピック一覧
 
-### 3-1. 共通して語られている内容
-
-| 共通点 | 内容 | 該当記事 | 本数 |
+| トピック | 重複して伝えられている内容 | 該当記事 | 本数 |
 |---|---|---|---|
 | … | 具体的に何が語られているか | #1, #3, #7 | 3/10 |
 
-### 3-2. 共通する書き方の特徴
+## 3. 各記事の要約
 
-| 特徴 | 具体例 | 該当記事 | 本数 |
-|---|---|---|---|
-
-## 4. まとめ：このテーマで伸びる記事の傾向
-- 3〜5 項目。これからこのテーマで記事を書く人が使える示唆として書く
+### 1. [タイトル](URL)
+- **概要**: 記事が伝えている内容を 2〜3 文で
+- **主なポイント**:
+  - …
+  - …
 
 ## 調査メモ
 - 拍手の下限を下げた場合はその旨（20 → N）と理由
@@ -133,15 +116,14 @@ Write `md-research-<theme>.md` in Japanese (keep article titles in their origina
 - 冒頭しか読めなかった記事、候補不足、フォロワー数を補完した著者、取得エラーなどの注記
 ```
 
-- For each `low_claps` article, put `※参考値` after the ratio in the table (e.g. `0.10 ※参考値`) and add 「（拍手が少ないため倍率は参考値）」 to its **ひとことで**. When three or more of the top 10 are 参考値, also say in 4. まとめ that the ranking is weak evidence for this theme and lean on the articles with more claps when drawing conclusions.
-
+- For each `low_claps` article, put `※参考値` after the ratio in the table (e.g. `0.10 ※参考値`). When three or more of the top 10 are 参考値, note in `2. 重複して伝えられている内容のサマリー` that engagement data is thin for this theme and give more weight to the articles with more claps.
 - Use the `*_fmt` fields from `articles.json` for numbers (e.g. 12,345 → 1.2万; ratio to two decimal places). Write reading time as whole minutes. Mark member-only articles 🔒.
-- Keep 「共通して語られている内容」 and 「書き方の特徴」 separate. The former answers what the user most wants to know: what the articles have in common in what they say.
-- Quotes from articles are short (a sentence at most) and only where they support the analysis; summarise in your own words rather than reproducing passages.
+- Do not include sections on why articles drew claps, writing/title/hook traits, or advice on how to get claps.
+- Keep quotes short (a sentence at most) and only where needed to preserve exact wording; summarise in your own words rather than reproducing passages.
 
 ### 8. Report back
 
-Close the tabs you opened. Briefly tell the user, in Japanese, the saved file path, the range of ratios among the top 10, and two or three of the main commonalities.
+Close the tabs you opened. Briefly tell the user, in Japanese, the saved file path, the range of ratios among the top 10, and a brief summary of the main overlapping content.
 
 ## Notes
 

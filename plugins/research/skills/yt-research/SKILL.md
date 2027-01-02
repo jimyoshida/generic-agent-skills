@@ -1,16 +1,16 @@
 ---
 name: yt-research
-description: Takes a theme, uses yt-dlp to find YouTube videos on it posted within the last six months, picks the 10 with the highest likes-to-subscribers ratio (videos that "punched above their channel's weight"), reads their transcripts, and writes a Japanese Markdown report `yt-research-<theme>.md` analysing why each one got so many likes and summarising, in a table, what the videos have in common. Use whenever the user wants to research what makes YouTube videos on a topic succeed — e.g. "〇〇の動画で伸びてるものを分析して", "登録者に対して高評価が多い動画を調べて", "バズってるYouTube動画の共通点をまとめて", "YouTubeリサーチ 〇〇", "yt-dlpで動画を調べて文字起こしから考察して", "research viral YouTube videos about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention yt-dlp or the ratio explicitly.
+description: Takes a theme, uses yt-dlp to find YouTube videos on it posted within the last six months, picks the 10 with the highest likes-to-subscribers ratio (videos that "punched above their channel's weight"), reads their transcripts, and writes a Japanese Markdown report `yt-research-<theme>.md` summarising the overlapping content repeatedly conveyed across those videos. Use whenever the user wants to research what popular YouTube videos on a topic are saying — e.g. "〇〇の動画で伸びてるものの内容をまとめて", "登録者に対して高評価が多い動画を調べて", "バズってるYouTube動画で共通して語られている内容をまとめて", "YouTubeリサーチ 〇〇", "yt-dlpで動画を調べて文字起こしから要約して", "research viral YouTube videos about <theme>", or when they pass a 【テーマ】 to this skill — even if they don't mention yt-dlp or the ratio explicitly.
 version: 1.0.0
 argument-hint: <theme>
 disable-model-invocation: true
 ---
 
-# yt-research — YouTube videos that outperform their channel size
+# yt-research — Summarise overlapping content in high-resonance YouTube videos
 
-From YouTube videos on a theme posted in the last six months, pick the 10 with the most likes relative to their channel's subscriber count, analyse from their transcripts why they got so many likes, and summarise what they have in common in a Markdown report.
+From YouTube videos on a theme posted in the last six months, pick the 10 with the most likes relative to their channel's subscriber count, read their transcripts in full, and write a Japanese Markdown report summarising the content repeatedly conveyed across them.
 
-The ratio, not the raw like count, is the selection criterion because it surfaces videos that succeeded on the strength of **the video itself — its concept, title and structure** — rather than on a big channel's existing audience. Keep that lens throughout the analysis: what in the video made viewers want to like it? A like is a sign of satisfaction, not just of a click, so give weight to what the video delivers as well as to how it attracts viewers.
+The ratio, not the raw like count, is the selection criterion because it surfaces videos valued for **what they deliver** rather than for a big channel's existing audience. Focus strictly on **what the videos say and where their content overlaps** — do not analyse why each video got likes or how it was produced.
 
 ## Argument: theme
 
@@ -48,25 +48,17 @@ Options: `--candidates N`, `--days N`, `--top N`, `--min-views N`, `--sub-langs 
 
 A run can take a few minutes. If YouTube returns many errors (e.g. HTTP 429), rerun with `--workers 2`.
 
-### 3. Read the transcripts and analyse each video
+### 3. Read the transcripts and extract key content
 
-Read the `top` entries in `videos.json` and **the whole** of each `transcript_file`. Do not judge from the opening alone even when a transcript is long — the structure and the ending are part of why a video performs.
+Read the `top` entries in `videos.json` and **the whole** of each `transcript_file`. Do not judge from the opening alone even when a transcript is long — key points, concrete examples and conclusions often appear later in the video.
 
-For each video, consider why it has so many likes relative to its subscribers, from these angles. Draw the evidence from the transcript, title, description and numbers; never fill gaps with guesses.
+For each video, extract what it actually conveys — its main claims, know-how, findings, tools or methods, concrete examples, caveats, and conclusions. Draw strictly from the transcript, title and description; never fill gaps with guesses. Do not analyse why the video got likes or evaluate its title, hook, structure, or delivery.
 
-- **Title and angle**: what makes people want to click — numbers, surprise, gain/loss, a concrete pain point, authority, timeliness
-- **Opening hook (first 30–60 seconds)**: conclusion up front, a problem statement, a promised benefit… Quote the actual wording briefly from the transcript
-- **Structure**: steps, ranking, comparison, personal story, narrative, demonstration
-- **Value of the information**: original data, first-hand experience, expertise, information not available elsewhere
-- **Delivery and retention**: pacing, questions to the viewer, setups and payoffs, density of concrete examples
-- **Ending and call to action**
-- **External factors**: news, trends, seasonality, length (Short vs long-form)
+For a video with no transcript, summarise what the title, description and tags allow, and mark it 「字幕なし」.
 
-For a video with no transcript, analyse what the title, description, tags and numbers allow, and mark it 「字幕なし」.
+### 4. Synthesise overlapping content
 
-### 4. Extract what the videos have in common
-
-Across the 10 videos, identify **content they have in common** (claims, know-how, topics, keywords that several videos talk about) and **production traits they share** (title, structure, hook, …). Count how many videos each one applies to and order them from most to fewest. A trait seen in only one video is not a commonality.
+Across the 10 videos, identify **content that is repeatedly conveyed** across multiple videos (claims, know-how, findings, tools, methods, caveats, or perspectives that 2 or more videos share). Group equivalent points even when phrased differently, count how many videos cover each one, and order them from most to fewest. A point mentioned in only one video is not an overlap. If videos disagree or state different assumptions on an overlapping topic, note that too. Do not extract title, hook, structure, or production traits.
 
 ### 5. Write the report
 
@@ -86,32 +78,23 @@ Write `yt-research-<theme>.md` in Japanese (keep video titles in their original 
 |---|---|---|---|---|---|---|---|---|
 | 1 | [タイトル](URL) | チャンネル名 | 1.2万 | 35.6万 | 8,200 | 68.3% | YYYY-MM-DD | 12:34 |
 
-## 2. 各動画の考察
+## 2. 重複して伝えられている内容のサマリー
 
-### 1. [タイトル](URL)
-- **概要**: 動画の内容を 2〜3 文で
-- **高評価が多い理由**:
-  - タイトル・切り口: …
-  - 冒頭の掴み: 「…」(引用) …
-  - 構成: …
-  - （他に効いている観点があれば）
-- **ひとことで**: この動画に高評価が集まった一番の理由
+（複数の動画で繰り返し伝えられている主張・知見・ノウハウ・注意点などを整理して要約する。まず全体像を 1〜2 段落で述べたうえで、重複度の高いトピックごとに具体的内容と該当動画（#1, #3 など）をまとめる。動画間で意見や前提が異なる点があればあわせて記す）
 
-## 3. 共通点
+### 重複トピック一覧
 
-### 3-1. 共通して語られている内容
-
-| 共通点 | 内容 | 該当動画 | 本数 |
+| トピック | 重複して伝えられている内容 | 該当動画 | 本数 |
 |---|---|---|---|
 | … | 具体的に何が語られているか | #1, #3, #7 | 3/10 |
 
-### 3-2. 共通する作り方の特徴
+## 3. 各動画の要約
 
-| 特徴 | 具体例 | 該当動画 | 本数 |
-|---|---|---|---|
-
-## 4. まとめ：このテーマで高評価を集める動画の傾向
-- 3〜5 項目。これからこのテーマで動画を作る人が使える示唆として書く
+### 1. [タイトル](URL)
+- **概要**: 動画が伝えている内容を 2〜3 文で
+- **主なポイント**:
+  - …
+  - …
 
 ## 調査メモ
 - 字幕が取れなかった動画、候補不足、取得エラーなどの注記
@@ -119,11 +102,11 @@ Write `yt-research-<theme>.md` in Japanese (keep video titles in their original 
 
 - Format numbers for readability (e.g. 12,345 → 1.2万; `ratio` as a percentage to one decimal place, e.g. 0.6833 → 68.3%). Write length as `mm:ss` (`h:mm:ss` for an hour or more).
 - 「高評価数」 is `likes` and 「高評価/登録者」 is `ratio` in `videos.json`.
-- Keep 「共通して語られている内容」 and 「作り方の特徴」 separate. The former answers what the user most wants to know: what the videos have in common in what they say.
+- Do not include sections on why videos got likes, production/title/hook traits, or advice on how to make high-like videos.
 
 ### 6. Report back
 
-Briefly tell the user, in Japanese, the saved file path, the range of ratios among the top 10, and two or three of the main commonalities.
+Briefly tell the user, in Japanese, the saved file path, the range of ratios among the top 10, and a brief summary of the main overlapping content.
 
 ## Notes
 
